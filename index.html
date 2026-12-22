@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فريشكا ستور | Frishka Store — متجر الإلكترونيات في الجزائر</title>
+  <meta name="description" content="فريشكا ستور (Frishka Store) — وجهتك الأولى للإلكترونيات الأصلية في الجزائر. هواتف ذكية، حواسيب، صوتيات، إكسسوارات ألعاب وساعات ذكية مع التوصيل السريع إلى 58 ولاية والدفع عند الاستلام." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A' stroke='%2300E5FF' stroke-width='2'/%3E%3Cpath d='M18 5L8 18h7l-1 9 10-13h-7l1-9z' fill='%2300E5FF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            surface: '#121212',
+            surfaceElev: '#18181B',
+            line: 'rgba(255, 255, 255, 0.08)',
+            cyanBrand: '#00E5FF',
+            cyanDeep: '#00B8D4',
+            neonBlue: '#3B82F6',
+            amberHot: '#F59E0B',
+            amberDeep: '#D97706',
+            ink: '#F9FAFB',
+            muted: '#9CA3AF'
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            fr: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            cyanGlow: '0 0 0 1px rgba(0, 229, 255, 0.35), 0 14px 40px -12px rgba(0, 229, 255, 0.25)',
+            cardHover: '0 0 0 1px rgba(0, 229, 255, 0.28), 0 20px 44px -16px rgba(0, 229, 255, 0.18)',
+            amberGlow: '0 10px 30px -10px rgba(245, 158, 11, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      background-color: #0A0A0A;
+      color: #F9FAFB;
+    }
+
+    body {
+      background-color: #0A0A0A;
+      color: #F9FAFB;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle dark ambient texture */
+    .ambient-bg {
+      background-image:
+        radial-gradient(ellipse 60% 45% at 15% 0%, rgba(0, 229, 255, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 10%, rgba(59, 130, 246, 0.07), transparent 55%),
+        radial-gradient(ellipse 40% 35% at 50% 100%, rgba(245, 158, 11, 0.04), transparent 60%);
+    }
+
+    .glass-nav {
+      background: rgba(10, 10, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-panel {
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, rgba(22, 22, 26, 0.95) 0%, rgba(18, 18, 18, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.16), 0 22px 44px -18px rgba(0, 229, 255, 0.22);
+    }
+
+    .cat-card {
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.22s ease;
+    }
+
+    .cat-card:hover {
+      border-color: rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .cat-card.active {
+      border-color: #00E5FF;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(59, 130, 246, 0.08));
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.2), 0 10px 28px -12px rgba(0, 229, 255, 0.3);
+    }
+
+    /* Custom range slider */
+    input[type="range"].frishka-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #262626;
+      outline: none;
+    }
+
+    input[type="range"].frishka-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #00E5FF;
+      border: 2px solid #0A0A0A;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].frishka-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].frishka-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #00E5FF;
+      border: 2px solid #0A0A0A;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Drawer directional transform (anchored to end-0: left in RTL, right in LTR) */
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0.32s ease;
+    }
+    .drawer-closed {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    html[dir="rtl"] .drawer-closed {
+      transform: translateX(-100%);
+    }
+    html[dir="ltr"] .drawer-closed {
+      transform: translateX(100%);
+    }
+    .drawer-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) !important;
+    }
+
+    /* Tabular numbers & bidi isolation for prices & countdown */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+
+    /* Subtle hero float animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Modal reveal */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-in {
+      animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Toast reveal */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hide scrollbar on horizontal category strip for mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ensure select options look crisp in dark mode */
+    select option {
+      background-color: #121212;
+      color: #F9FAFB;
+    }
+
+    .hero-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: #00E5FF;
+      color: #050505;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: #33ECFF;
+      box-shadow: 0 8px 24px -8px rgba(0, 229, 255, 0.65);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Keep directional arrow flipping */
+    html[dir="rtl"] .flip-rtl {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#0F1115] border-b border-white/[0.06] text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-muted">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amberHot/15 text-amberHot">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>
+        <span id="announcementText" class="text-ink/90 font-medium"></span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-[11px]">
+        <span class="inline-flex items-center gap-1.5 text-cyanBrand/90">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span dir="ltr" class="tabular">+213 550 48 92 10</span>
+        </span>
+        <span class="text-white/20">|</span>
+        <span id="topCodLabel" class="text-muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-3 sm:gap-5">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none" aria-label="Frishka Store Home">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyanBrand/20 to-neonBlue/20 border border-cyanBrand/40 flex items-center justify-center shadow-[0_0_20px_-6px_rgba(0,229,255,0.5)] group-hover:border-cyanBrand transition-colors">
+            <svg class="w-5 h-5 text-cyanBrand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span id="brandLogoTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-ink">فريشكا ستور</span>
+            <span id="brandLogoSub" class="text-[10px] font-semibold tracking-[0.18em] uppercase text-cyanBrand mt-0.5">FRISHKA STORE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-lg relative">
+          <svg class="w-4 h-4 text-muted absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            class="w-full h-11 rounded-xl bg-[#141416] border border-white/[0.08] ps-11 pe-10 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-cyanBrand/60 focus:ring-2 focus:ring-cyanBrand/15 transition-all"
+            placeholder="ابحث عن هاتف، حاسوب، سماعات..."
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-muted hover:text-ink transition-colors" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Actions & Quick Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+
+          <!-- Desktop Categories Dropdown -->
+          <div class="hidden xl:block relative" id="navCatDropdownWrap">
+            <button id="navCatDropdownBtn" type="button" class="h-10 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] text-sm font-medium text-ink inline-flex items-center gap-2 transition-colors">
+              <svg class="w-4 h-4 text-cyanBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span id="navCategoriesLabel">الأقسام</span>
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="navCatMenu" class="hidden absolute end-0 mt-2 w-56 rounded-2xl glass-panel border border-white/10 shadow-2xl p-2 z-50">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Language Switcher (AR / FR) -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-[#161618] border border-white/[0.08]" role="group" aria-label="Language switcher">
+            <button id="langArBtn" type="button" onclick="setLanguage('ar')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">AR</button>
+            <button id="langFrBtn" type="button" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">FR</button>
+          </div>
+
+          <!-- Wishlist Button -->
+          <button id="openWishlistBtn" type="button" class="relative w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] flex items-center justify-center text-ink transition-colors" aria-label="Wishlist">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span id="wishlistBadge" class="hidden absolute -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-amberHot text-[#0A0A0A] text-[10px] font-extrabold flex items-center justify-center tabular shadow-lg">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="openCartBtn" type="button" class="relative h-10 px-3 sm:px-3.5 rounded-xl bg-cyanBrand/12 hover:bg-cyanBrand/20 border border-cyanBrand/35 flex items-center gap-2 text-cyanBrand font-semibold text-sm transition-all" aria-label="Shopping Cart">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span id="cartBtnLabel" class="hidden sm:inline text-xs font-bold">السلة</span>
+            <span id="cartBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-cyanBrand text-[#050505] text-[11px] font-extrabold flex items-center justify-center tabular">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-muted absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="mobileSearchInput"
+            type="search"
+            autocomplete="off"
+            class="w-full h-10 rounded-xl bg-[#141416] border border-white/[0.08] ps-10 pe-4 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-cyanBrand/60 transition-all"
+            placeholder="ابحث عن منتج..."
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero Landing Section: Deal of the Day -->
+    <section class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Hero Text & Countdown -->
+          <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="heroHotTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberHot/15 border border-amberHot/35 text-amberHot text-xs font-bold tracking-wide">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67z"/></svg>
+                <span>عرض اليوم الحصري</span>
+              </span>
+              <span id="heroDiscountTag" class="px-2.5 py-1 rounded-full bg-cyanBrand/15 border border-cyanBrand/30 text-cyanBrand text-xs font-extrabold tabular">-18%</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-[44px] font-black leading-[1.18] tracking-tight text-ink">
+                ASUS ROG Strix G16 — قوة الألعاب القصوى
+              </h1>
+              <p id="heroSubtitle" class="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
+                شاشة 16 بوصة بتردد 240Hz، معالج Intel Core i9 وبطاقة RTX 4070 مع ضمان رسمي لمدة سنة وتوصيل سريع إلى باب منزلك.
+              </p>
+            </div>
+
+            <!-- Key Specs Chips -->
+            <div id="heroSpecsRow" class="flex flex-wrap gap-2">
+              <!-- Filled by JS -->
+            </div>
+
+            <!-- Price & Countdown Box -->
+            <div class="rounded-2xl bg-surface/90 border border-white/[0.08] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div id="heroPriceLabel" class="text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">السعر الترويجي</div>
+                <div class="flex items-baseline gap-3 flex-wrap">
+                  <span id="heroPriceNew" class="text-2xl sm:text-3xl font-black text-cyanBrand tabular">295 000 د.ج</span>
+                  <span id="heroPriceOld" class="text-sm sm:text-base text-muted line-through tabular">359 000 د.ج</span>
+                </div>
+              </div>
+
+              <div class="sm:border-s sm:border-white/[0.08] sm:ps-5">
+                <div id="countdownLabel" class="text-[11px] font-semibold text-amberHot mb-1.5 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg>
+                  <span>ينتهي العرض خلال</span>
+                </div>
+                <div class="flex items-center gap-1.5 tabular" dir="ltr">
+                  <div class="min-w-[46px] px-2 py-1.5 rounded-lg bg-[#0A0A0A] border border-white/[0.08] text-center">
+                    <div id="cdHours" class="text-lg font-extrabold text-ink leading-none">09</div>
+                    <div id="cdHoursLbl" class="text-[9px] uppercase text-muted mt-1">س</div>
+                  </div>
+                  <span class="text-amberHot font-bold">:</span>
+                  <div class="min-w-[46px] px-2 py-1.5 rounded-lg bg-[#0A0A0A] border border-white/[0.08] text-center">
+                    <div id="cdMins" class="text-lg font-extrabold text-ink leading-none">42</div>
+                    <div id="cdMinsLbl" class="text-[9px] uppercase text-muted mt-1">د</div>
+                  </div>
+                  <span class="text-amberHot font-bold">:</span>
+                  <div class="min-w-[46px] px-2 py-1.5 rounded-lg bg-[#0A0A0A] border border-white/[0.08] text-center">
+                    <div id="cdSecs" class="text-lg font-extrabold text-amberHot leading-none">18</div>
+                    <div id="cdSecsLbl" class="text-[9px] uppercase text-muted mt-1">ث</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="heroShopBtn" type="button" class="btn-primary h-12 px-7 rounded-xl font-bold text-sm sm:text-[15px] inline-flex items-center gap-2.5 shadow-cyanGlow">
+                <span id="heroShopBtnText">تسوّق الآن</span>
+                <svg class="w-4 h-4 flip-rtl" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button id="heroViewOfferBtn" type="button" class="h-12 px-6 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-ink font-semibold text-sm sm:text-[15px] inline-flex items-center gap-2 transition-all">
+                <svg class="w-4 h-4 text-cyanBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="heroViewBtnText">عرض التفاصيل</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Product Showcase Image -->
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="relative hero-frame rounded-3xl overflow-hidden bg-surface border border-white/10 shadow-[0_30px_80px_-24px_rgba(0,229,255,0.22)] animate-float">
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#0A0A0A]/80 via-transparent to-cyanBrand/10 z-10 pointer-events-none"></div>
+              <img
+                id="heroImage"
+                src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1200&q=85"
+                alt="ASUS ROG Strix G16 Gaming Laptop"
+                class="w-full h-[290px] sm:h-[380px] lg:h-[430px] object-cover"
+              />
+              <!-- Floating Badge Top -->
+              <div class="absolute top-4 start-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/12">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="heroStockLabel" class="text-xs font-semibold text-ink">متوفر في المخزون</span>
+              </div>
+              <!-- Floating Discount Corner Badge -->
+              <div class="absolute top-4 end-4 z-20 px-3.5 py-2 rounded-2xl bg-amberHot text-[#0A0A0A] shadow-amberGlow text-center">
+                <div class="text-[10px] font-bold uppercase leading-none opacity-85" id="heroSaveLbl">وفّر</div>
+                <div id="heroSaveAmount" class="text-sm font-black tabular mt-0.5">64 000 د.ج</div>
+              </div>
+              <!-- Floating Bottom Spec Glass Card -->
+              <div class="absolute bottom-4 inset-x-4 z-20 rounded-2xl bg-[#0A0A0A]/80 backdrop-blur-md border border-white/10 p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-cyanBrand/15 border border-cyanBrand/30 flex items-center justify-center text-cyanBrand shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div id="heroMiniWarrantyTitle" class="text-xs sm:text-sm font-bold text-ink truncate">أصلي 100% — ضمان 12 شهر</div>
+                    <div id="heroMiniWarrantySub" class="text-[11px] text-muted truncate">توصيل سريع إلى 58 ولاية • الدفع عند الاستلام</div>
+                  </div>
+                </div>
+                <button id="heroQuickAddBtn" type="button" class="shrink-0 h-9 px-3.5 rounded-xl bg-cyanBrand text-[#050505] text-xs font-extrabold hover:bg-cyanBrand/90 transition-colors">
+                  + <span id="heroQuickAddLbl">أضف</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & E-Commerce Essentials Strip -->
+    <section class="border-y border-white/[0.06] bg-surface/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div id="trustStrip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categoriesSection" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <h2 id="catSectionTitle" class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">تسوّق حسب الفئة</h2>
+            <p id="catSectionSub" class="text-sm text-muted mt-1">اختر الفئة المناسبة لتصفية المنتجات فوراً</p>
+          </div>
+          <button id="resetCatBtn" type="button" class="text-xs font-bold text-cyanBrand hover:underline self-start sm:self-auto inline-flex items-center gap-1">
+            <span id="viewAllLabel">عرض الكل</span>
+            <svg class="w-3.5 h-3.5 flip-rtl" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section + Filter & Sort Toolbar -->
+    <section id="catalogSection" class="pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 id="productsSectionTitle" class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">الأكثر مبيعاً وأحدث المنتجات</h2>
+            <p id="resultsCountText" class="text-sm text-muted mt-1 tabular"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="dealsOnlyBtn" type="button" class="h-10 px-4 rounded-xl border border-white/10 bg-surface text-xs font-bold text-muted hover:text-ink hover:border-amberHot/40 inline-flex items-center gap-2 transition-all">
+              <svg class="w-3.5 h-3.5 text-amberHot" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67z"/></svg>
+              <span id="dealsOnlyLabel">التخفيضات فقط</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="rounded-2xl bg-surface border border-white/[0.08] p-4 mb-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+
+          <!-- Category Select -->
+          <div class="md:col-span-3">
+            <label for="filterCategorySelect" id="filterCatLbl" class="block text-[11px] font-semibold text-muted mb-1.5">الفئة</label>
+            <select id="filterCategorySelect" class="w-full h-10 rounded-xl bg-[#0A0A0A] border border-white/10 px-3 text-sm text-ink focus:outline-none focus:border-cyanBrand/60 transition-colors">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Max Price Range -->
+          <div class="md:col-span-5">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <label for="priceRangeInput" id="filterPriceLbl" class="font-semibold text-muted">الحد الأقصى للسعر</label>
+              <span id="priceRangeValue" class="font-bold text-cyanBrand tabular">350 000 د.ج</span>
+            </div>
+            <input id="priceRangeInput" type="range" min="10000" max="350000" step="5000" value="350000" class="w-full frishka-range" />
+            <div class="flex justify-between text-[10px] text-muted/70 mt-1 tabular">
+              <span id="rangeMinLbl">10 000 د.ج</span>
+              <span id="rangeMaxLbl">350 000 د.ج</span>
+            </div>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="md:col-span-3">
+            <label for="sortSelect" id="sortLbl" class="block text-[11px] font-semibold text-muted mb-1.5">ترتيب حسب</label>
+            <select id="sortSelect" class="w-full h-10 rounded-xl bg-[#0A0A0A] border border-white/10 px-3 text-sm text-ink focus:outline-none focus:border-cyanBrand/60 transition-colors">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Reset Filters -->
+          <div class="md:col-span-1 flex md:justify-end md:pt-5">
+            <button id="resetFiltersBtn" type="button" class="w-full md:w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-muted hover:text-ink inline-flex items-center justify-center gap-2 transition-colors" title="Reset filters">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="md:hidden text-xs font-semibold" id="resetBtnText">إعادة ضبط</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden rounded-3xl bg-surface border border-white/[0.08] py-16 px-6 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 mx-auto flex items-center justify-center text-muted mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 id="emptyTitle" class="text-lg font-bold text-ink">لا توجد منتجات مطابقة</h3>
+          <p id="emptySub" class="text-sm text-muted mt-1.5 max-w-md mx-auto">جرّب تعديل كلمات البحث أو رفع الحد الأقصى للسعر لعرض المزيد من الأجهزة.</p>
+          <button id="emptyResetBtn" type="button" class="mt-5 h-10 px-6 rounded-xl btn-primary text-xs font-bold">إعادة ضبط الفلاتر</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mid-Page Promo Banner / Flash Sale Bundle -->
+    <section class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl overflow-hidden bg-[#111318] border border-white/10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+
+            <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-5 relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberHot/15 border border-amberHot/35 text-amberHot text-xs font-bold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span id="promoBadge">تخفيض فلاش • كمية محدودة</span>
+              </div>
+              <h2 id="promoTitle" class="text-2xl sm:text-3xl lg:text-4xl font-black text-ink leading-tight">
+                باقة الجيمر الاحترافية: لوحة مفاتيح ميكانيكية + فأرة لاسلكية
+              </h2>
+              <p id="promoDesc" class="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+                جهّز مكتبك بأفضل ملحقات الألعاب الأصلية مع خصم إضافي حصري في فريشكا ستور وتوصيل مجاني داخل الجزائر العاصمة.
+              </p>
+              <div class="flex flex-wrap items-baseline gap-3 pt-1">
+                <span id="promoPriceNew" class="text-2xl sm:text-3xl font-black text-amberHot tabular">36 800 د.ج</span>
+                <span id="promoPriceOld" class="text-base text-muted line-through tabular">44 400 د.ج</span>
+                <span class="px-2 py-0.5 rounded-md bg-amberHot text-[#0A0A0A] text-xs font-black tabular">-17%</span>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button id="promoAddBundleBtn" type="button" class="h-11 px-6 rounded-xl bg-amberHot hover:bg-amberHot/90 text-[#0A0A0A] font-extrabold text-sm inline-flex items-center gap-2 shadow-amberGlow transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  <span id="promoAddBtnLbl">أضف الباقة إلى السلة</span>
+                </button>
+                <button id="promoFilterGamingBtn" type="button" class="h-11 px-5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/12 text-ink text-sm font-semibold transition-colors">
+                  <span id="promoBrowseLbl">تصفح قسم الألعاب</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-full min-h-[280px]">
+              <img
+                src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1000&q=85"
+                alt="Gaming Setup Bundle"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#111318] via-[#111318]/40 to-transparent"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.08] bg-[#0D0D0F] pt-14 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.07]">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-cyanBrand/15 border border-cyanBrand/40 flex items-center justify-center text-cyanBrand">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            </div>
+            <div>
+              <div id="footerBrandTitle" class="text-lg font-extrabold text-ink leading-none">فريشكا ستور</div>
+              <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-cyanBrand mt-0.5">FRISHKA STORE</div>
+            </div>
+          </div>
+          <p id="footerDesc" class="text-sm text-muted leading-relaxed max-w-sm">
+            متجرك الموثوق لشراء الهواتف الذكية، الحواسيب، وملحقات الألعاب الأصلية في الجزائر مع ضمان رسمي والدفع عند الاستلام في جميع الولايات.
+          </p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-cyanBrand/15 hover:text-cyanBrand hover:border-cyanBrand/40 border border-white/10 flex items-center justify-center text-muted transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#top" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-cyanBrand/15 hover:text-cyanBrand hover:border-cyanBrand/40 border border-white/10 flex items-center justify-center text-muted transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#top" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-cyanBrand/15 hover:text-cyanBrand hover:border-cyanBrand/40 border border-white/10 flex items-center justify-center text-muted transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-cyanBrand/15 hover:text-cyanBrand hover:border-cyanBrand/40 border border-white/10 flex items-center justify-center text-muted transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 id="footerLinksTitle" class="text-sm font-bold text-ink">روابط سريعة</h3>
+          <ul id="footerLinksList" class="space-y-2.5 text-sm text-muted">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 id="footerContactTitle" class="text-sm font-bold text-ink">تواصل معنا</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-cyanBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="footerAddress">باب الزوار، الجزائر العاصمة، الجزائر</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-cyanBrand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span dir="ltr" class="tabular">+213 550 48 92 10</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-cyanBrand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span dir="ltr">contact@frishkastore.dz</span>
+            </li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span id="badgeWilayas" class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-semibold text-ink/85">58 ولاية</span>
+            <span id="badgeCod" class="px-2.5 py-1 rounded-lg bg-cyanBrand/10 border border-cyanBrand/25 text-[11px] font-semibold text-cyanBrand">الدفع عند الاستلام</span>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 id="footerNewsletterTitle" class="text-sm font-bold text-ink">اشترك في العروض الحصرية</h3>
+          <p id="footerNewsletterSub" class="text-sm text-muted">احصل على إشعارات التخفيضات الفورية والمنتجات الجديدة قبل الجميع.</p>
+          <form id="newsletterForm" class="flex flex-col gap-2.5 pt-1" novalidate>
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              dir="ltr"
+              class="h-10 rounded-xl bg-[#141416] border border-white/10 px-3.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-cyanBrand/60 transition-colors"
+              placeholder="you@example.com"
+            />
+            <button id="newsletterSubmitBtn" type="submit" class="h-10 rounded-xl btn-primary text-xs font-extrabold">اشتراك الآن</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+        <p id="footerCopyright">© 2026 فريشكا ستور (Frishka Store). جميع الحقوق محفوظة.</p>
+        <p id="footerShippingNote" class="text-muted/80">توصيل سريع عبر Yalidine & ZR Express • الدفع نقداً عند الاستلام</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay for Drawers -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-hidden="true" class="drawer-panel drawer-closed fixed top-0 bottom-0 end-0 z-50 w-full max-w-md glass-panel border-s border-white/10 shadow-2xl flex flex-col" aria-label="Shopping Cart">
+    <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-cyanBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h2 id="cartDrawerTitle" class="text-base font-extrabold text-ink">سلة التسوق</h2>
+        <span id="cartDrawerCount" class="px-2 py-0.5 rounded-full bg-white/[0.07] text-xs font-bold text-muted tabular">0</span>
+      </div>
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-muted hover:text-ink transition-colors" aria-label="Close cart">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free shipping progress -->
+    <div id="freeShipBarWrap" class="px-5 py-3 bg-[#0F1114] border-b border-white/[0.06]">
+      <div id="freeShipText" class="text-xs text-muted mb-1.5"></div>
+      <div class="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+        <div id="freeShipProgress" class="h-full rounded-full bg-gradient-to-r from-cyanBrand to-neonBlue transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Items list -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Footer Summary -->
+    <div class="p-5 border-t border-white/[0.08] bg-[#0D0D0F] space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span id="cartSubtotalLbl" class="text-muted">المجموع الفرعي</span>
+        <span id="cartSubtotalVal" class="text-lg font-black text-ink tabular">0 د.ج</span>
+      </div>
+      <div id="cartCodHint" class="text-[11px] text-muted flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-cyanBrand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span>تُحسب تكلفة التوصيل في الخطوة التالية حسب الولاية</span>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="cartCheckoutBtn" type="button" class="flex-1 h-12 rounded-xl btn-primary font-extrabold text-sm inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <span id="cartCheckoutBtnLbl">إتمام الطلب الآن</span>
+          <svg class="w-4 h-4 flip-rtl" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button id="clearCartBtn" type="button" class="h-12 px-3.5 rounded-xl bg-white/[0.05] hover:bg-red-500/15 hover:text-red-400 border border-white/10 text-muted text-xs font-bold transition-colors" aria-label="Clear cart">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-out Wishlist Drawer -->
+  <aside id="wishlistDrawer" role="dialog" aria-modal="true" aria-hidden="true" class="drawer-panel drawer-closed fixed top-0 bottom-0 end-0 z-50 w-full max-w-md glass-panel border-s border-white/10 shadow-2xl flex flex-col" aria-label="Wishlist">
+    <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-amberHot" fill="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <h2 id="wishlistDrawerTitle" class="text-base font-extrabold text-ink">قائمة المفضلة</h2>
+        <span id="wishlistDrawerCount" class="px-2 py-0.5 rounded-full bg-white/[0.07] text-xs font-bold text-muted tabular">0</span>
+      </div>
+      <button id="closeWishlistBtn" type="button" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-muted hover:text-ink transition-colors" aria-label="Close wishlist">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvModalTitle" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
+    <div class="animate-modal-in relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass-panel border border-white/12 shadow-2xl">
+      <button id="closeQuickViewBtn" type="button" class="absolute top-3.5 end-3.5 z-20 w-9 h-9 rounded-xl bg-[#0A0A0A]/80 hover:bg-[#18181B] border border-white/15 flex items-center justify-center text-ink transition-colors" aria-label="Close quick view">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="quickViewContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Checkout Modal (Cash on Delivery - Algeria) -->
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="animate-modal-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl glass-panel border border-white/12 shadow-2xl">
+      <div class="sticky top-0 z-10 px-6 py-4 bg-[#121212]/95 backdrop-blur-md border-b border-white/[0.08] flex items-center justify-between">
+        <div>
+          <h2 id="checkoutModalTitle" class="text-lg font-extrabold text-ink">إتمام الطلب — الدفع عند الاستلام</h2>
+          <p id="checkoutModalSub" class="text-xs text-muted mt-0.5">فريشكا ستور • توصيل سريع إلى 58 ولاية</p>
+        </div>
+        <button id="closeCheckoutBtn" type="button" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-muted hover:text-ink transition-colors" aria-label="Close checkout">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="checkoutBody" class="p-6">
+        <!-- Form View -->
+        <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6" novalidate>
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Full Name -->
+            <div>
+              <label for="coName" id="coNameLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">الاسم الكامل *</label>
+              <input id="coName" type="text" class="w-full h-11 rounded-xl bg-[#0A0A0A] border border-white/12 px-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyanBrand transition-colors" />
+              <p id="coNameErr" class="hidden text-[11px] text-red-400 mt-1"></p>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="coPhone" id="coPhoneLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">رقم الهاتف (الجزائر) *</label>
+              <input id="coPhone" type="tel" dir="ltr" placeholder="0550 12 34 56" class="w-full h-11 rounded-xl bg-[#0A0A0A] border border-white/12 px-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyanBrand transition-colors tabular" />
+              <p id="coPhoneErr" class="hidden text-[11px] text-red-400 mt-1"></p>
+            </div>
+
+            <!-- Wilaya -->
+            <div>
+              <label for="coWilaya" id="coWilayaLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">الولاية (58 ولاية) *</label>
+              <select id="coWilaya" class="w-full h-11 rounded-xl bg-[#0A0A0A] border border-white/12 px-3.5 text-sm text-ink focus:outline-none focus:border-cyanBrand transition-colors">
+                <!-- Populated by JS -->
+              </select>
+              <p id="coWilayaErr" class="hidden text-[11px] text-red-400 mt-1"></p>
+            </div>
+
+            <!-- Delivery Type -->
+            <div>
+              <span id="coDeliveryTypeLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">طريقة التوصيل</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryType" value="home" checked class="peer sr-only" />
+                  <div class="rounded-xl border border-white/10 bg-[#0A0A0A] p-3 peer-checked:border-cyanBrand peer-checked:bg-cyanBrand/10 transition-all">
+                    <div id="coHomeTitle" class="text-xs font-bold text-ink">إلى باب المنزل</div>
+                    <div id="coHomeFee" class="text-[11px] text-cyanBrand tabular mt-0.5">—</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryType" value="desk" class="peer sr-only" />
+                  <div class="rounded-xl border border-white/10 bg-[#0A0A0A] p-3 peer-checked:border-cyanBrand peer-checked:bg-cyanBrand/10 transition-all">
+                    <div id="coDeskTitle" class="text-xs font-bold text-ink">نقطة استلام (مكتب)</div>
+                    <div id="coDeskFee" class="text-[11px] text-cyanBrand tabular mt-0.5">—</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Commune / Address -->
+            <div>
+              <label for="coAddress" id="coAddressLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">البلدية / العنوان التفصيلي *</label>
+              <input id="coAddress" type="text" class="w-full h-11 rounded-xl bg-[#0A0A0A] border border-white/12 px-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyanBrand transition-colors" />
+              <p id="coAddressErr" class="hidden text-[11px] text-red-400 mt-1"></p>
+            </div>
+
+            <!-- Note -->
+            <div>
+              <label for="coNote" id="coNoteLbl" class="block text-xs font-semibold text-ink/90 mb-1.5">ملاحظة إضافية (اختياري)</label>
+              <textarea id="coNote" rows="2" class="w-full rounded-xl bg-[#0A0A0A] border border-white/12 p-3 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyanBrand transition-colors resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#0B0C0E] border border-white/[0.08] p-4 space-y-4 sticky top-20">
+              <h3 id="coSummaryTitle" class="text-sm font-extrabold text-ink flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyanBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span>ملخص الطلب</span>
+              </h3>
+              <div id="coSummaryItems" class="max-h-52 overflow-y-auto space-y-2.5 pe-1">
+                <!-- Populated by JS -->
+              </div>
+              <div class="border-t border-white/[0.08] pt-3 space-y-2 text-xs">
+                <div class="flex justify-between text-muted">
+                  <span id="coSubLbl">المجموع الفرعي</span>
+                  <span id="coSubVal" class="font-semibold text-ink tabular">0 د.ج</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                  <span id="coShipLbl">تكلفة التوصيل</span>
+                  <span id="coShipVal" class="font-semibold text-cyanBrand tabular">—</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-ink pt-2 border-t border-white/[0.08]">
+                  <span id="coTotalLbl">الإجمالي عند الاستلام</span>
+                  <span id="coTotalVal" class="text-cyanBrand tabular">0 د.ج</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-amberHot/10 border border-amberHot/25 p-2.5 text-[11px] text-amberHot/95 leading-relaxed" id="coDeliveryNotice">
+                يمكنك فتح الطرد والتأكد من المنتج قبل الدفع. سيتصل بك فريق فريشكا ستور لتأكيد الطلب خلال ساعات.
+              </div>
+              <button id="coSubmitBtn" type="submit" class="w-full h-12 rounded-xl btn-primary font-extrabold text-sm inline-flex items-center justify-center gap-2 shadow-cyanGlow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span id="coSubmitLbl">تأكيد الطلب</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Confirmation View -->
+        <div id="checkoutSuccess" class="hidden py-8 px-4 text-center space-y-5 max-w-lg mx-auto">
+          <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/40 mx-auto flex items-center justify-center text-emerald-400 shadow-[0_0_40px_-10px_rgba(16,185,129,0.6)]">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div class="space-y-2">
+            <h3 id="successTitle" class="text-2xl font-black text-ink">تم استلام طلبك بنجاح!</h3>
+            <p id="successSub" class="text-sm text-muted leading-relaxed">شكراً لتسوقك من فريشكا ستور. سيتواصل معك فريقنا هاتفياً قريباً لتأكيد الشحن.</p>
+          </div>
+          <div id="successDetailsCard" class="rounded-2xl bg-[#0A0A0A] border border-white/10 p-4 text-start space-y-2 text-sm">
+            <!-- Populated by JS -->
+          </div>
+          <button id="successCloseBtn" type="button" class="h-11 px-8 rounded-xl btn-primary text-sm font-extrabold">متابعة التسوق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="fixed bottom-5 start-5 z-[80] flex flex-col gap-2.5 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // Fallback inline SVG generator (guarantees zero broken images anywhere)
+    // =========================================================================
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#14161a"/>
+            <stop offset="100%" stop-color="#0a0a0c"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <circle cx="400" cy="270" r="64" fill="none" stroke="#00E5FF" stroke-width="3" stroke-opacity="0.4"/>
+        <path d="M406 230l-34 46h22l-4 34 34-46h-22l4-34z" fill="#00E5FF" fill-opacity="0.8"/>
+        <text x="400" y="380" font-family="sans-serif" font-size="22" font-weight="700" fill="#9CA3AF" text-anchor="middle">FRISHKA STORE</text>
+      </svg>`
+    );
+
+    // =========================================================================
+    // Complete 58 Algerian Wilayas (Bilingual AR / FR + realistic delivery zones)
+    // =========================================================================
+    const WILAYAS = [
+      { code: "01", ar: "أدرار", fr: "Adrar", home: 1200, desk: 800 },
+      { code: "02", ar: "الشلف", fr: "Chlef", home: 600, desk: 400 },
+      { code: "03", ar: "الأغواط", fr: "Laghouat", home: 850, desk: 550 },
+      { code: "04", ar: "أم البواقي", fr: "Oum El Bouaghi", home: 700, desk: 450 },
+      { code: "05", ar: "باتنة", fr: "Batna", home: 700, desk: 450 },
+      { code: "06", ar: "بجاية", fr: "Béjaïa", home: 600, desk: 400 },
+      { code: "07", ar: "بسكرة", fr: "Biskra", home: 750, desk: 500 },
+      { code: "08", ar: "بشار", fr: "Béchar", home: 1100, desk: 750 },
+      { code: "09", ar: "البليدة", fr: "Blida", home: 500, desk: 350 },
+      { code: "10", ar: "البويرة", fr: "Bouira", home: 600, desk: 400 },
+      { code: "11", ar: "تمنراست", fr: "Tamanrasset", home: 1500, desk: 1000 },
+      { code: "12", ar: "تبسة", fr: "Tébessa", home: 750, desk: 500 },
+      { code: "13", ar: "تلمسان", fr: "Tlemcen", home: 700, desk: 450 },
+      { code: "14", ar: "تيارت", fr: "Tiaret", home: 700, desk: 450 },
+      { code: "15", ar: "تيزي وزو", fr: "Tizi Ouzou", home: 600, desk: 400 },
+      { code: "16", ar: "الجزائر العاصمة", fr: "Alger", home: 400, desk: 250 },
+      { code: "17", ar: "الجلفة", fr: "Djelfa", home: 750, desk: 500 },
+      { code: "18", ar: "جيجل", fr: "Jijel", home: 650, desk: 400 },
+      { code: "19", ar: "سطيف", fr: "Sétif", home: 600, desk: 400 },
+      { code: "20", ar: "سعيدة", fr: "Saïda", home: 750, desk: 500 },
+      { code: "21", ar: "سكيكدة", fr: "Skikda", home: 700, desk: 450 },
+      { code: "22", ar: "سيدي بلعباس", fr: "Sidi Bel Abbès", home: 700, desk: 450 },
+      { code: "23", ar: "عنابة", fr: "Annaba", home: 650, desk: 400 },
+      { code: "24", ar: "قالمة", fr: "Guelma", home: 700, desk: 450 },
+      { code: "25", ar: "قسنطينة", fr: "Constantine", home: 600, desk: 400 },
+      { code: "26", ar: "المدية", fr: "Médéa", home: 600, desk: 400 },
+      { code: "27", ar: "مستغانم", fr: "Mostaganem", home: 650, desk: 400 },
+      { code: "28", ar: "المسيلة", fr: "M'Sila", home: 700, desk: 450 },
+      { code: "29", ar: "معسكر", fr: "Mascara", home: 700, desk: 450 },
+      { code: "30", ar: "ورقلة", fr: "Ouargla", home: 900, desk: 600 },
+      { code: "31", ar: "وهران", fr: "Oran", home: 600, desk: 400 },
+      { code: "32", ar: "البيض", fr: "El Bayadh", home: 950, desk: 650 },
+      { code: "33", ar: "إليزي", fr: "Illizi", home: 1500, desk: 1000 },
+      { code: "34", ar: "برج بوعريريج", fr: "Bordj Bou Arréridj", home: 600, desk: 400 },
+      { code: "35", ar: "بومرداس", fr: "Boumerdès", home: 500, desk: 350 },
+      { code: "36", ar: "الطارف", fr: "El Tarf", home: 700, desk: 450 },
+      { code: "37", ar: "تندوف", fr: "Tindouf", home: 1500, desk: 1000 },
+      { code: "38", ar: "تيسمسيلت", fr: "Tissemsilt", home: 700, desk: 450 },
+      { code: "39", ar: "الوادي", fr: "El Oued", home: 850, desk: 550 },
+      { code: "40", ar: "خنشلة", fr: "Khenchela", home: 750, desk: 500 },
+      { code: "41", ar: "سوق أهراس", fr: "Souk Ahras", home: 750, desk: 500 },
+      { code: "42", ar: "تيبازة", fr: "Tipaza", home: 500, desk: 350 },
+      { code: "43", ar: "ميلة", fr: "Mila", home: 650, desk: 400 },
+      { code: "44", ar: "عين الدفلى", fr: "Aïn Defla", home: 600, desk: 400 },
+      { code: "45", ar: "النعامة", fr: "Naâma", home: 950, desk: 650 },
+      { code: "46", ar: "عين تموشنت", fr: "Aïn Témouchent", home: 700, desk: 450 },
+      { code: "47", ar: "غرداية", fr: "Ghardaïa", home: 900, desk: 600 },
+      { code: "48", ar: "غليزان", fr: "Relizane", home: 650, desk: 400 },
+      { code: "49", ar: "تيميمون", fr: "Timimoun", home: 1300, desk: 850 },
+      { code: "50", ar: "برج باجي مختار", fr: "Bordj Badji Mokhtar", home: 1600, desk: 1100 },
+      { code: "51", ar: "أولاد جلال", fr: "Ouled Djellal", home: 800, desk: 550 },
+      { code: "52", ar: "بني عباس", fr: "Béni Abbès", home: 1200, desk: 800 },
+      { code: "53", ar: "عين صالح", fr: "In Salah", home: 1400, desk: 950 },
+      { code: "54", ar: "عين قزام", fr: "In Guezzam", home: 1600, desk: 1100 },
+      { code: "55", ar: "تقرت", fr: "Touggourt", home: 850, desk: 550 },
+      { code: "56", ar: "جانت", fr: "Djanet", home: 1500, desk: 1000 },
+      { code: "57", ar: "المغير", fr: "El M'Ghair", home: 850, desk: 550 },
+      { code: "58", ar: "المنيعة", fr: "El Meniaa", home: 1100, desk: 750 }
+    ];
+
+    const FREE_SHIPPING_THRESHOLD = 100000;
+
+    // =========================================================================
+    // Categories with crisp inline SVG icons
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: 'all',
+        ar: 'الكل',
+        fr: 'Tout',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`
+      },
+      {
+        id: 'smartphones',
+        ar: 'الهواتف الذكية',
+        fr: 'Smartphones',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path stroke-linecap="round" d="M12 18h.01"/></svg>`
+      },
+      {
+        id: 'laptops',
+        ar: 'الحواسيب',
+        fr: 'PC Portables',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M2 20h20"/></svg>`
+      },
+      {
+        id: 'audio',
+        ar: 'الصوتيات',
+        fr: 'Audio',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`
+      },
+      {
+        id: 'gaming',
+        ar: 'الألعاب',
+        fr: 'Gaming',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>`
+      },
+      {
+        id: 'watches',
+        ar: 'الساعات الذكية',
+        fr: 'Montres',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 10v2l1.5 1.5"/><path d="m9 6 1-4h4l1 4M9 18l1 4h4l1-4"/></svg>`
+      },
+      {
+        id: 'accessories',
+        ar: 'الإكسسوارات',
+        fr: 'Accessoires',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 12 Realistic Products for the Algerian Market (verified Unsplash URLs)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 1,
+        category: 'laptops',
+        isHero: true,
+        isNew: false,
+        isBestSeller: true,
+        sales: 94,
+        rating: 4.9,
+        reviews: 128,
+        price: 295000,
+        oldPrice: 359000,
+        image: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1000&q=85',
+        colors: { ar: ['رمادي إكليبس', 'أسود مطفي'], fr: ['Gris Eclipse', 'Noir Mat'] },
+        title: {
+          ar: 'ASUS ROG Strix G16 — RTX 4070',
+          fr: 'ASUS ROG Strix G16 — RTX 4070'
+        },
+        shortSpecs: {
+          ar: ['Core i9-13980HX', 'RTX 4070 8GB', '16GB DDR5', '240Hz QHD'],
+          fr: ['Core i9-13980HX', 'RTX 4070 8GB', '16GB DDR5', '240Hz QHD']
+        },
+        description: {
+          ar: 'حاسوب ألعاب فائق الأداء بشاشة 16 بوصة Nebula بتردد 240Hz وتبريد ثلاثي المراوح مع معدن سائل لتجربة ألعاب ومونتاج بدون أي تنازلات.',
+          fr: 'PC portable gaming ultra-puissant avec écran Nebula 16" 240Hz, refroidissement métal liquide et carte graphique RTX 4070 pour le jeu et la création 3D.'
+        },
+        specs: {
+          ar: [
+            ['المعالج', 'Intel Core i9-13980HX (24 نواة)'],
+            ['البطاقة الرسومية', 'NVIDIA GeForce RTX 4070 8GB GDDR6'],
+            ['الذاكرة / التخزين', '16GB DDR5 / 1TB NVMe PCIe 4.0'],
+            ['الشاشة', '16" QHD+ 240Hz — 100% DCI-P3'],
+            ['الضمان', '12 شهر ضمان رسمي']
+          ],
+          fr: [
+            ['Processeur', 'Intel Core i9-13980HX (24 cœurs)'],
+            ['Carte graphique', 'NVIDIA GeForce RTX 4070 8GB GDDR6'],
+            ['RAM / Stockage', '16GB DDR5 / 1TB NVMe PCIe 4.0'],
+            ['Écran', '16" QHD+ 240Hz — 100% DCI-P3'],
+            ['Garantie', '12 mois garantie officielle']
+          ]
+        }
+      },
+      {
+        id: 2,
+        category: 'smartphones',
+        isNew: true,
+        isBestSeller: true,
+        sales: 186,
+        rating: 4.9,
+        reviews: 245,
+        price: 242000,
+        oldPrice: 268000,
+        image: 'https://images.unsplash.com/photo-1678652197831-2d180705cd2c?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['تيتانيوم طبيعي', 'تيتانيوم أسود', 'تيتانيوم أزرق'], fr: ['Titane Naturel', 'Titane Noir', 'Titane Bleu'] },
+        title: {
+          ar: 'iPhone 15 Pro Max — 256GB',
+          fr: 'iPhone 15 Pro Max — 256 Go'
+        },
+        description: {
+          ar: 'هيكل من التيتانيوم خفيف الوزن، شريحة A17 Pro الخارقة، وكاميرا Telephoto بتقريب بصري 5x مع منفذ USB-C السريع.',
+          fr: 'Châssis en titane de qualité aérospatiale, puce A17 Pro surpuissante, zoom optique 5x et connectique USB-C haute vitesse.'
+        },
+        specs: {
+          ar: [
+            ['الشاشة', '6.7" Super Retina XDR 120Hz'],
+            ['المعالج', 'Apple A17 Pro (3nm)'],
+            ['السعة', '256GB / 8GB RAM'],
+            ['الكاميرا', '48MP + 12MP (5x) + 12MP'],
+            ['البطارية', 'شحن سريع + MagSafe']
+          ],
+          fr: [
+            ['Écran', '6.7" Super Retina XDR 120Hz'],
+            ['Puce', 'Apple A17 Pro (3nm)'],
+            ['Stockage', '256 Go / 8 Go RAM'],
+            ['Caméra', '48MP + 12MP (5x) + 12MP'],
+            ['Batterie', 'Charge rapide + MagSafe']
+          ]
+        }
+      },
+      {
+        id: 3,
+        category: 'smartphones',
+        isNew: true,
+        isBestSeller: true,
+        sales: 162,
+        rating: 4.8,
+        reviews: 194,
+        price: 219000,
+        oldPrice: 245000,
+        image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['تيتانيوم رمادي', 'تيتانيوم أسود'], fr: ['Gris Titane', 'Noir Titane'] },
+        title: {
+          ar: 'Samsung Galaxy S24 Ultra — 256GB',
+          fr: 'Samsung Galaxy S24 Ultra — 256 Go'
+        },
+        description: {
+          ar: 'هاتف الذكاء الاصطناعي Galaxy AI مع قلم S Pen المدمج، شاشة Dynamic AMOLED 2X مضادة للانعكاس وكاميرا رئيسية بدقة 200MP.',
+          fr: 'Smartphone dopé à Galaxy AI avec stylet S Pen intégré, écran anti-reflet Dynamic AMOLED 2X et capteur photo principal 200MP.'
+        },
+        specs: {
+          ar: [
+            ['الشاشة', '6.8" QHD+ AMOLED 120Hz'],
+            ['المعالج', 'Snapdragon 8 Gen 3'],
+            ['الذاكرة / التخزين', '12GB RAM / 256GB'],
+            ['الكاميرا', '200MP + 50MP (5x) + 12MP'],
+            ['البطارية', '5000mAh شحن 45W']
+          ],
+          fr: [
+            ['Écran', '6.8" QHD+ AMOLED 120Hz'],
+            ['Processeur', 'Snapdragon 8 Gen 3'],
+            ['RAM / Stockage', '12 Go RAM / 256 Go'],
+            ['Caméra', '200MP + 50MP (5x) + 12MP'],
+            ['Batterie', '5000mAh charge 45W']
+          ]
+        }
+      },
+      {
+        id: 4,
+        category: 'laptops',
+        isNew: true,
+        isBestSeller: false,
+        sales: 78,
+        rating: 4.9,
+        reviews: 89,
+        price: 238000,
+        oldPrice: null,
+        image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['رمادي فلكي', 'منتصف الليل'], fr: ['Gris Sidéral', 'Minuit'] },
+        title: {
+          ar: 'MacBook Air 13" M3 — 16GB / 256GB',
+          fr: 'MacBook Air 13" M3 — 16 Go / 256 Go'
+        },
+        description: {
+          ar: 'تصميم فائق النحافة وبطارية تدوم حتى 18 ساعة. مثالي للمطورين، المصممين والطلبة بأداء هادئ وصامت تماماً.',
+          fr: 'Design ultra-fin et autonomie exceptionnelle jusqu’à 18 heures. Idéal pour développeurs, créatifs et étudiants en silence total.'
+        },
+        specs: {
+          ar: [
+            ['الشريحة', 'Apple M3 (8-core CPU / 10-core GPU)'],
+            ['الذاكرة / التخزين', '16GB الموحدة / 256GB SSD'],
+            ['الشاشة', '13.6" Liquid Retina'],
+            ['البطارية', 'حتى 18 ساعة'],
+            ['الوزن', '1.24 كغ فقط']
+          ],
+          fr: [
+            ['Puce', 'Apple M3 (CPU 8 cœurs / GPU 10 cœurs)'],
+            ['RAM / Stockage', '16 Go unifiée / 256 Go SSD'],
+            ['Écran', '13.6" Liquid Retina'],
+            ['Autonomie', 'Jusqu’à 18 heures'],
+            ['Poids', '1.24 kg seulement']
+          ]
+        }
+      },
+      {
+        id: 5,
+        category: 'audio',
+        isNew: false,
+        isBestSeller: true,
+        sales: 141,
+        rating: 4.8,
+        reviews: 173,
+        price: 68500,
+        oldPrice: 79000,
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أسود', 'فضي بلاتيني'], fr: ['Noir', 'Argent Platine'] },
+        title: {
+          ar: 'Sony WH-1000XM5 — إلغاء ضوضاء',
+          fr: 'Sony WH-1000XM5 — Réduction de bruit'
+        },
+        description: {
+          ar: 'أفضل تقنية عزل صوتي في فئتها مع 8 ميكروفونات ومعالجين مستقلين وجودة صوت LDAC عالية الدقة لمدة 30 ساعة.',
+          fr: 'La référence absolue de la réduction de bruit active avec 8 micros, audio Hi-Res LDAC et jusqu’à 30h d’autonomie.'
+        },
+        specs: {
+          ar: [
+            ['العزل الصوتي', 'ANC ذكي بـ 8 ميكروفونات'],
+            ['البطارية', '30 ساعة (شحن سريع 3 د = 3 سا)'],
+            ['الاتصال', 'Bluetooth 5.2 Multi-Point'],
+            ['الصوت', 'LDAC Hi-Res Audio'],
+            ['الضمان', '12 شهر']
+          ],
+          fr: [
+            ['Réduction de bruit', 'ANC intelligente à 8 micros'],
+            ['Autonomie', '30h (3 min = 3h d’écoute)'],
+            ['Connectivité', 'Bluetooth 5.2 Multipoint'],
+            ['Audio', 'LDAC Hi-Res Audio'],
+            ['Garantie', '12 mois']
+          ]
+        }
+      },
+      {
+        id: 6,
+        category: 'audio',
+        isNew: false,
+        isBestSeller: true,
+        sales: 210,
+        rating: 4.9,
+        reviews: 312,
+        price: 46500,
+        oldPrice: 54000,
+        image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أبيض'], fr: ['Blanc'] },
+        title: {
+          ar: 'Apple AirPods Pro (2nd Gen) USB-C',
+          fr: 'Apple AirPods Pro (2e Gén.) USB-C'
+        },
+        description: {
+          ar: 'إلغاء ضوضاء نشط مضاعف بفضل شريحة H2، الصوت المكاني التكيفي، وعلبة شحن MagSafe بمقاومة الماء والغبار IP54.',
+          fr: 'Réduction de bruit active doublée grâce à la puce H2, audio spatial adaptatif et boîtier MagSafe USB-C certifié IP54.'
+        },
+        specs: {
+          ar: [
+            ['الشريحة', 'Apple H2'],
+            ['البطارية', 'حتى 30 ساعة مع العلبة'],
+            ['المقاومة', 'IP54 ضد الماء والعرق'],
+            ['الشحن', 'USB-C / MagSafe'],
+            ['العزل', 'ANC + وضع الشفافية التكيفي']
+          ],
+          fr: [
+            ['Puce', 'Apple H2'],
+            ['Autonomie', 'Jusqu’à 30h avec boîtier'],
+            ['Résistance', 'IP54 eau et sueur'],
+            ['Charge', 'USB-C / MagSafe'],
+            ['Isolation', 'ANC + Transparence adaptative']
+          ]
+        }
+      },
+      {
+        id: 7,
+        category: 'gaming',
+        isNew: true,
+        isBestSeller: true,
+        sales: 154,
+        rating: 4.8,
+        reviews: 168,
+        price: 14500,
+        oldPrice: 17500,
+        image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أبيض كلاسيكي', 'أسود منتصف الليل'], fr: ['Blanc Classique', 'Noir Minuit'] },
+        title: {
+          ar: 'PS5 DualSense Wireless Controller',
+          fr: 'Manette PS5 DualSense Sans-fil'
+        },
+        description: {
+          ar: 'يد تحكم بلايستيشن 5 الأصلية بردود فعل لمسية متقدمة وأزرار زناد تكيفية متوافقة مع PS5 والحاسوب الشخصي.',
+          fr: 'Manette officielle PlayStation 5 avec retour haptique immersif, gâchettes adaptatives et compatibilité PC & PS5.'
+        },
+        specs: {
+          ar: [
+            ['التوافق', 'PS5 / PC / Mac / Mobile'],
+            ['الاتصال', 'Bluetooth 5.1 / USB-C'],
+            ['المزايا', 'ميكروفون مدمج + لمسة تفاعلية'],
+            ['البطارية', 'حتى 12 ساعة لعب'],
+            ['الحالة', 'أصلي مختوم']
+          ],
+          fr: [
+            ['Compatibilité', 'PS5 / PC / Mac / Mobile'],
+            ['Connexion', 'Bluetooth 5.1 / USB-C'],
+            ['Fonctions', 'Micro intégré + retour haptique'],
+            ['Batterie', 'Jusqu’à 12h de jeu'],
+            ['État', 'Original scellé']
+          ]
+        }
+      },
+      {
+        id: 8,
+        category: 'gaming',
+        isNew: false,
+        isBestSeller: true,
+        sales: 118,
+        rating: 4.7,
+        reviews: 95,
+        price: 16900,
+        oldPrice: 21500,
+        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أسود RGB', 'رمادي فولاذي'], fr: ['Noir RGB', 'Gris Acier'] },
+        title: {
+          ar: 'Keychron K8 Pro — كيبورد ميكانيكي',
+          fr: 'Keychron K8 Pro — Clavier Mécanique'
+        },
+        description: {
+          ar: 'لوحة مفاتيح ميكانيكية لاسلكية TKL قابلة للتبديل السريع (Hot-Swappable) بإضاءة RGB وبطارية 4000mAh.',
+          fr: 'Clavier mécanique sans-fil TKL hot-swappable avec rétroéclairage RGB personnalisable, switches Red et batterie 4000mAh.'
+        },
+        specs: {
+          ar: [
+            ['النوع', 'TKL ميكانيكي (Red Switches)'],
+            ['الاتصال', 'Bluetooth 5.1 + USB-C'],
+            ['التخصيص', 'QMK / VIA + Hot-Swap'],
+            ['البطارية', '4000mAh'],
+            ['التوافق', 'Windows / macOS / Linux']
+          ],
+          fr: [
+            ['Format', 'TKL mécanique (Switches Red)'],
+            ['Connexion', 'Bluetooth 5.1 + USB-C'],
+            ['Personnalisation', 'QMK / VIA + Hot-Swap'],
+            ['Batterie', '4000mAh'],
+            ['Compatibilité', 'Windows / macOS / Linux']
+          ]
+        }
+      },
+      {
+        id: 9,
+        category: 'gaming',
+        isNew: true,
+        isBestSeller: false,
+        sales: 96,
+        rating: 4.9,
+        reviews: 114,
+        price: 19900,
+        oldPrice: 22900,
+        image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أسود', 'أبيض'], fr: ['Noir', 'Blanc'] },
+        title: {
+          ar: 'Logitech G Pro X Superlight 2',
+          fr: 'Logitech G Pro X Superlight 2'
+        },
+        description: {
+          ar: 'فأرة رياضات إلكترونية فائقة الخفة (60غ) بمستشعر HERO 2 بدقة 32000 DPI واستجابة لاسلكية LIGHTSPEED بسرعة 4000Hz.',
+          fr: 'Souris e-sport ultra-légère de 60g avec capteur HERO 2 32 000 DPI et technologie sans-fil LIGHTSPEED ultra-rapide.'
+        },
+        specs: {
+          ar: [
+            ['الوزن', '60 غرام فقط'],
+            ['المستشعر', 'HERO 2 — 32 000 DPI'],
+            ['معدل الاستجابة', '4000Hz لاسلكي'],
+            ['البطارية', 'حتى 95 ساعة'],
+            ['الشحن', 'USB-C']
+          ],
+          fr: [
+            ['Poids', '60 grammes seulement'],
+            ['Capteur', 'HERO 2 — 32 000 DPI'],
+            ['Polling Rate', '4000Hz sans-fil'],
+            ['Autonomie', 'Jusqu’à 95 heures'],
+            ['Charge', 'USB-C']
+          ]
+        }
+      },
+      {
+        id: 10,
+        category: 'watches',
+        isNew: true,
+        isBestSeller: true,
+        sales: 105,
+        rating: 4.8,
+        reviews: 82,
+        price: 82000,
+        oldPrice: 91000,
+        image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أسود جت', 'فضي'], fr: ['Noir de Jais', 'Argent'] },
+        title: {
+          ar: 'Apple Watch Series 10 — 46mm GPS',
+          fr: 'Apple Watch Series 10 — 46mm GPS'
+        },
+        description: {
+          ar: 'أكبر وأرق شاشة في تاريخ ساعة Apple Watch مع تتبع النوم والقلب والتمارين وشحن سريع يصل إلى 80% خلال 30 دقيقة.',
+          fr: 'L’écran le plus grand et le boîtier le plus fin d’Apple Watch, avec suivi santé avancé et charge rapide 80% en 30 min.'
+        },
+        specs: {
+          ar: [
+            ['الشاشة', 'OLED بزاوية واسعة 46mm'],
+            ['المقاومة', 'ماء حتى 50 متر (WR50)'],
+            ['الصحة', 'ECG / الأكسجين / تتبع النوم'],
+            ['الشحن', 'سريع — 80% في 30 دقيقة'],
+            ['النظام', 'watchOS 11']
+          ],
+          fr: [
+            ['Écran', 'OLED grand-angle 46mm'],
+            ['Étanchéité', '50 mètres (WR50)'],
+            ['Santé', 'ECG / SpO2 / Suivi sommeil'],
+            ['Charge', 'Rapide — 80% en 30 min'],
+            ['Système', 'watchOS 11']
+          ]
+        }
+      },
+      {
+        id: 11,
+        category: 'watches',
+        isNew: false,
+        isBestSeller: false,
+        sales: 88,
+        rating: 4.7,
+        reviews: 71,
+        price: 43500,
+        oldPrice: 49900,
+        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['رمادي غرافيت', 'أخضر زيتوني'], fr: ['Graphite', 'Vert Kaki'] },
+        title: {
+          ar: 'Samsung Galaxy Watch 7 — 44mm',
+          fr: 'Samsung Galaxy Watch 7 — 44mm'
+        },
+        description: {
+          ar: 'معالج 3nm جديد لأداء أسرع، GPS مزدوج التردد لدقة الجري، ومستشعر BioActive مطوّر لمتابعة اللياقة بدقة فائقة.',
+          fr: 'Processeur 3nm nouvelle génération, GPS double fréquence précis et capteur BioActive amélioré pour votre suivi sportif.'
+        },
+        specs: {
+          ar: [
+            ['المقاس', '44mm Super AMOLED'],
+            ['المعالج', 'Exynos W1000 (3nm)'],
+            ['الذاكرة', '32GB تخزين'],
+            ['المقاومة', '5ATM + IP68 + زجاج ياقوتي'],
+            ['البطارية', 'شحن لاسلكي سريع']
+          ],
+          fr: [
+            ['Taille', '44mm Super AMOLED'],
+            ['Processeur', 'Exynos W1000 (3nm)'],
+            ['Stockage', '32 Go'],
+            ['Résistance', '5ATM + IP68 + verre saphir'],
+            ['Batterie', 'Charge rapide sans-fil']
+          ]
+        }
+      },
+      {
+        id: 12,
+        category: 'accessories',
+        isNew: false,
+        isBestSeller: true,
+        sales: 242,
+        rating: 4.9,
+        reviews: 204,
+        price: 11900,
+        oldPrice: 14500,
+        image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=85',
+        colors: { ar: ['أسود'], fr: ['Noir'] },
+        title: {
+          ar: 'Anker 737 Power Bank — 24 000mAh 140W',
+          fr: 'Anker 737 Power Bank — 24 000mAh 140W'
+        },
+        description: {
+          ar: 'بطارية متنقلة عالية السعة تشحن الحواسيب المحمولة والهواتف بسرعة خارقة تصل إلى 140W مع شاشة رقمية ذكية لمتابعة الطاقة.',
+          fr: 'Batterie externe haute puissance 140W capable de recharger un PC portable ou un smartphone, avec écran intelligent intégré.'
+        },
+        specs: {
+          ar: [
+            ['السعة', '24 000mAh'],
+            ['القدرة القصوى', '140W Power Delivery 3.1'],
+            ['المنافذ', '2x USB-C + 1x USB-A'],
+            ['الشاشة', 'شاشة LCD ذكية'],
+            ['الأمان', 'حماية ActiveShield 2.0']
+          ],
+          fr: [
+            ['Capacité', '24 000mAh'],
+            ['Puissance max', '140W Power Delivery 3.1'],
+            ['Ports', '2x USB-C + 1x USB-A'],
+            ['Affichage', 'Écran LCD intelligent'],
+            ['Sécurité', 'Protection ActiveShield 2.0']
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // Bilingual UI Dictionary
+    // =========================================================================
+    const I18N = {
+      ar: {
+        pageTitle: 'فريشكا ستور | Frishka Store — متجر الإلكترونيات في الجزائر',
+        brandTitle: 'فريشكا ستور',
+        announcement: 'توصيل مجاني لجميع الطلبيات فوق \u2066100 000\u2069 د.ج إلى 58 ولاية!',
+        topCod: 'الدفع عند الاستلام متوفر في كل الجزائر',
+        searchPlaceholder: 'ابحث عن هاتف، حاسوب، سماعات...',
+        mobileSearchPlaceholder: 'ابحث عن منتج...',
+        navCategories: 'الأقسام',
+        cartBtn: 'السلة',
+        heroHotTag: 'عرض اليوم الحصري',
+        heroSubtitle: 'شاشة 16 بوصة بتردد 240Hz، معالج Intel Core i9 وبطاقة RTX 4070 مع ضمان رسمي لمدة سنة وتوصيل سريع إلى باب منزلك.',
+        heroPriceLabel: 'السعر الترويجي',
+        countdownLabel: 'ينتهي العرض خلال',
+        cdH: 'س', cdM: 'د', cdS: 'ث',
+        heroShopNow: 'تسوّق الآن',
+        heroViewDetails: 'عرض التفاصيل',
+        heroStock: 'متوفر في المخزون',
+        heroSave: 'وفّر',
+        heroMiniTitle: 'أصلي 100% — ضمان 12 شهر',
+        heroMiniSub: 'توصيل سريع إلى 58 ولاية • الدفع عند الاستلام',
+        heroQuickAdd: 'أضف',
+        trust: [
+          { title: 'توصيل سريع لـ 58 ولاية', sub: 'خلال 24 إلى 72 ساعة لباب منزلك', icon: 'truck' },
+          { title: 'الدفع عند الاستلام', sub: 'عاين طلبك قبل دفع أي دينار', icon: 'cash' },
+          { title: 'ضمان رسمي حقيقي', sub: 'منتجات أصلية مضمونة 100%', icon: 'shield' },
+          { title: 'دعم فني 24/7', sub: 'فريق جزائري جاهز لمساعدتك دائماً', icon: 'headset' }
+        ],
+        catSectionTitle: 'تسوّق حسب الفئة',
+        catSectionSub: 'اختر الفئة المناسبة لتصفية المنتجات فوراً',
+        viewAll: 'عرض الكل',
+        productsSectionTitle: 'الأكثر مبيعاً وأحدث المنتجات',
+        resultsCount: (n) => `عرض ${n} منتج`,
+        dealsOnly: 'التخفيضات فقط',
+        filterCat: 'الفئة',
+        filterPrice: 'الحد الأقصى للسعر',
+        sortLabel: 'ترتيب حسب',
+        resetFilters: 'إعادة ضبط',
+        sortOptions: [
+          { value: 'bestselling', label: 'الأكثر مبيعاً' },
+          { value: 'newest', label: 'الأحدث وصولاً' },
+          { value: 'price_asc', label: 'السعر: من الأقل إلى الأعلى' },
+          { value: 'price_desc', label: 'السعر: من الأعلى إلى الأقل' }
+        ],
+        badgeNew: 'جديد',
+        badgeHot: 'عرض',
+        addToCart: 'أضف إلى السلة',
+        addedLabel: 'تمت الإضافة!',
+        quickView: 'معاينة سريعة',
+        emptyTitle: 'لا توجد منتجات مطابقة',
+        emptySub: 'جرّب تعديل كلمات البحث أو رفع الحد الأقصى للسعر لعرض المزيد من الأجهزة.',
+        promoBadge: 'تخفيض فلاش • كمية محدودة',
+        promoTitle: 'باقة الجيمر الاحترافية: لوحة مفاتيح ميكانيكية + فأرة لاسلكية',
+        promoDesc: 'جهّز مكتبك بأفضل ملحقات الألعاب الأصلية مع خصم إضافي حصري في فريشكا ستور وتوصيل سريع لجميع الولايات.',
+        promoAddBtn: 'أضف الباقة إلى السلة',
+        promoBrowse: 'تصفح قسم الألعاب',
+        footerDesc: 'متجرك الموثوق لشراء الهواتف الذكية، الحواسيب، وملحقات الألعاب الأصلية في الجزائر مع ضمان رسمي والدفع عند الاستلام في جميع الولايات.',
+        footerLinksTitle: 'روابط سريعة',
+        footerLinks: [
+          { label: 'الرئيسية', action: 'top' },
+          { label: 'جميع المنتجات', action: 'catalog' },
+          { label: 'أقوى العروض', action: 'deals' },
+          { label: 'تصفح الفئات', action: 'categories' }
+        ],
+        footerContactTitle: 'تواصل معنا',
+        footerAddress: 'باب الزوار، الجزائر العاصمة، الجزائر',
+        badgeWilayas: '58 ولاية',
+        badgeCod: 'الدفع عند الاستلام',
+        footerNewsletterTitle: 'اشترك في العروض الحصرية',
+        footerNewsletterSub: 'احصل على إشعارات التخفيضات الفورية والمنتجات الجديدة قبل الجميع.',
+        footerNewsletterBtn: 'اشتراك الآن',
+        footerCopyright: '© 2026 فريشكا ستور (Frishka Store). جميع الحقوق محفوظة.',
+        footerShippingNote: 'توصيل سريع عبر Yalidine & ZR Express • الدفع نقداً عند الاستلام',
+        cartTitle: 'سلة التسوق',
+        cartEmptyTitle: 'سلتك فارغة حالياً',
+        cartEmptySub: 'أضف بعض الإلكترونيات المميزة لتبدأ طلبك!',
+        cartSubtotal: 'المجموع الفرعي',
+        cartCodHint: 'تُحسب تكلفة التوصيل في الخطوة التالية حسب الولاية',
+        cartCheckout: 'إتمام الطلب الآن',
+        freeShipUnlocked: 'مبروك! حصلت على توصيل مجاني إلى جميع الولايات',
+        freeShipRemaining: (amt) => `أضف ${amt} للحصول على توصيل مجاني`,
+        wishlistTitle: 'قائمة المفضلة',
+        wishlistEmptyTitle: 'قائمة المفضلة فارغة',
+        wishlistEmptySub: 'اضغط على أيقونة القلب لحفظ المنتجات التي تعجبك.',
+        moveToCart: 'نقل للسلة',
+        qvColor: 'اللون / النسخة',
+        qvSpecs: 'المواصفات التقنية',
+        qvInStock: 'متوفر في المخزون — شحن فوري',
+        qvSave: (amt) => `توفّر ${amt}`,
+        coTitle: 'إتمام الطلب — الدفع عند الاستلام',
+        coSub: 'فريشكا ستور • توصيل سريع إلى 58 ولاية',
+        coName: 'الاسم الكامل *',
+        coNamePlaceholder: 'مثال: أمين بن علي',
+        coPhone: 'رقم الهاتف (الجزائر) *',
+        coWilaya: 'الولاية (58 ولاية) *',
+        coWilayaPlaceholder: 'اختر ولايتك...',
+        coDeliveryType: 'طريقة التوصيل',
+        coHome: 'إلى باب المنزل',
+        coDesk: 'نقطة استلام (مكتب)',
+        coAddress: 'البلدية / العنوان التفصيلي *',
+        coAddressPlaceholder: 'مثال: حي 5 جويلية، باب الزوار',
+        coNote: 'ملاحظة إضافية (اختياري)',
+        coNotePlaceholder: 'أفضل وقت للاتصال أو تفاصيل إضافية...',
+        coSummary: 'ملخص الطلب',
+        coSubLbl: 'المجموع الفرعي',
+        coShipLbl: 'تكلفة التوصيل',
+        coShipFree: 'مجاني',
+        coTotalLbl: 'الإجمالي عند الاستلام',
+        coNotice: 'يمكنك فتح الطرد والتأكد من المنتج قبل الدفع. سيتصل بك فريق فريشكا ستور لتأكيد الطلب خلال ساعات.',
+        coSubmit: 'تأكيد الطلب',
+        errName: 'يرجى إدخال الاسم الكامل (3 أحرف على الأقل)',
+        errPhone: 'يرجى إدخال رقم هاتف جزائري صحيح (05 / 06 / 07 متبوعاً بـ 8 أرقام)',
+        errWilaya: 'يرجى اختيار الولاية',
+        errAddress: 'يرجى إدخال البلدية أو العنوان',
+        successTitle: 'تم استلام طلبك بنجاح!',
+        successSub: 'شكراً لتسوقك من فريشكا ستور. سيتواصل معك فريقنا هاتفياً قريباً لتأكيد الشحن.',
+        successClose: 'متابعة التسوق',
+        successOrderRef: 'رقم الطلب',
+        successName: 'الاسم',
+        successPhone: 'الهاتف',
+        successDest: 'الوجهة',
+        successMethod: 'طريقة الدفع',
+        successMethodVal: 'الدفع عند الاستلام (نقداً)',
+        successTotal: 'المبلغ المطلوب',
+        toastAdded: (name) => `تمت إضافة "${name}" إلى السلة`,
+        toastBundleAdded: 'تمت إضافة باقة الجيمر الاحترافية إلى السلة!',
+        toastWishAdd: 'تمت الإضافة إلى المفضلة',
+        toastWishRemove: 'تمت الإزالة من المفضلة',
+        toastCartCleared: 'تم إفراغ السلة',
+        toastNewsOk: 'تم اشتراكك بنجاح في نشرة فريشكا ستور!',
+        toastNewsErr: 'يرجى إدخال بريد إلكتروني صحيح',
+        currency: 'د.ج'
+      },
+      fr: {
+        pageTitle: 'Frishka Store | فريشكا ستور — Boutique Électronique en Algérie',
+        brandTitle: 'Frishka Store',
+        announcement: 'Livraison gratuite dès 100 000 DA vers les 58 wilayas !',
+        topCod: 'Paiement à la livraison partout en Algérie',
+        searchPlaceholder: 'Rechercher un téléphone, PC, casque...',
+        mobileSearchPlaceholder: 'Rechercher un produit...',
+        navCategories: 'Catégories',
+        cartBtn: 'Panier',
+        heroHotTag: 'Offre du Jour',
+        heroSubtitle: 'Écran 16" 240Hz, processeur Intel Core i9 et carte RTX 4070 avec garantie officielle 12 mois et livraison express à domicile.',
+        heroPriceLabel: 'Prix Promo',
+        countdownLabel: 'L’offre expire dans',
+        cdH: 'H', cdM: 'M', cdS: 'S',
+        heroShopNow: 'Acheter maintenant',
+        heroViewDetails: 'Voir l’offre',
+        heroStock: 'En stock',
+        heroSave: 'Économisez',
+        heroMiniTitle: '100% Original — Garantie 12 mois',
+        heroMiniSub: 'Livraison 58 wilayas • Paiement à la livraison',
+        heroQuickAdd: 'Ajouter',
+        trust: [
+          { title: 'Livraison rapide 58 wilayas', sub: '24h à 72h jusqu’à votre porte', icon: 'truck' },
+          { title: 'Paiement à la livraison', sub: 'Vérifiez le colis avant de payer', icon: 'cash' },
+          { title: 'Garantie officielle', sub: 'Produits 100% originaux certifiés', icon: 'shield' },
+          { title: 'Support 24/7', sub: 'Une équipe algérienne à votre écoute', icon: 'headset' }
+        ],
+        catSectionTitle: 'Parcourir par catégorie',
+        catSectionSub: 'Cliquez sur une catégorie pour filtrer instantanément',
+        viewAll: 'Tout voir',
+        productsSectionTitle: 'Meilleures ventes & Nouveautés',
+        resultsCount: (n) => `${n} produit${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`,
+        dealsOnly: 'Promos uniquement',
+        filterCat: 'Catégorie',
+        filterPrice: 'Prix maximum',
+        sortLabel: 'Trier par',
+        resetFilters: 'Réinitialiser',
+        sortOptions: [
+          { value: 'bestselling', label: 'Meilleures ventes' },
+          { value: 'newest', label: 'Plus récents' },
+          { value: 'price_asc', label: 'Prix : croissant' },
+          { value: 'price_desc', label: 'Prix : décroissant' }
+        ],
+        badgeNew: 'Nouveau',
+        badgeHot: 'Promo',
+        addToCart: 'Ajouter au panier',
+        addedLabel: 'Ajouté !',
+        quickView: 'Aperçu rapide',
+        emptyTitle: 'Aucun produit trouvé',
+        emptySub: 'Essayez de modifier votre recherche ou d’augmenter le budget maximum.',
+        promoBadge: 'Vente Flash • Stock Limité',
+        promoTitle: 'Pack Gamer Pro : Clavier Mécanique + Souris Sans-fil',
+        promoDesc: 'Équipez votre setup avec des périphériques gaming originaux à prix réduit chez Frishka Store, livrés rapidement partout en Algérie.',
+        promoAddBtn: 'Ajouter le pack au panier',
+        promoBrowse: 'Voir le rayon Gaming',
+        footerDesc: 'Votre boutique de confiance pour smartphones, PC portables et accessoires gaming originaux en Algérie, avec garantie officielle et paiement à la livraison.',
+        footerLinksTitle: 'Liens rapides',
+        footerLinks: [
+          { label: 'Accueil', action: 'top' },
+          { label: 'Tous les produits', action: 'catalog' },
+          { label: 'Meilleures offres', action: 'deals' },
+          { label: 'Catégories', action: 'categories' }
+        ],
+        footerContactTitle: 'Contact',
+        footerAddress: 'Bab Ezzouar, Alger, Algérie',
+        badgeWilayas: '58 Wilayas',
+        badgeCod: 'Paiement à la livraison',
+        footerNewsletterTitle: 'Recevez nos offres exclusives',
+        footerNewsletterSub: 'Soyez informé des ventes flash et des arrivages en avant-première.',
+        footerNewsletterBtn: 'S’inscrire',
+        footerCopyright: '© 2026 Frishka Store (فريشكا ستور). Tous droits réservés.',
+        footerShippingNote: 'Livraison express via Yalidine & ZR Express • Paiement en espèces à la livraison',
+        cartTitle: 'Votre panier',
+        cartEmptyTitle: 'Votre panier est vide',
+        cartEmptySub: 'Ajoutez vos produits tech préférés pour commencer !',
+        cartSubtotal: 'Sous-total',
+        cartCodHint: 'Les frais de livraison sont calculés à l’étape suivante selon votre wilaya',
+        cartCheckout: 'Commander maintenant',
+        freeShipUnlocked: 'Félicitations ! Livraison gratuite débloquée',
+        freeShipRemaining: (amt) => `Ajoutez ${amt} pour la livraison gratuite`,
+        wishlistTitle: 'Favoris',
+        wishlistEmptyTitle: 'Aucun favori enregistré',
+        wishlistEmptySub: 'Touchez le cœur sur un produit pour le sauvegarder ici.',
+        moveToCart: 'Ajouter au panier',
+        qvColor: 'Couleur / Variante',
+        qvSpecs: 'Fiche technique',
+        qvInStock: 'En stock — Expédition immédiate',
+        qvSave: (amt) => `Économisez ${amt}`,
+        coTitle: 'Commander — Paiement à la livraison',
+        coSub: 'Frishka Store • Livraison rapide vers 58 wilayas',
+        coName: 'Nom complet *',
+        coNamePlaceholder: 'Ex : Amine Benali',
+        coPhone: 'Téléphone (Algérie) *',
+        coWilaya: 'Wilaya (58 wilayas) *',
+        coWilayaPlaceholder: 'Sélectionnez votre wilaya...',
+        coDeliveryType: 'Mode de livraison',
+        coHome: 'À domicile',
+        coDesk: 'Stop Desk (Bureau)',
+        coAddress: 'Commune / Adresse exacte *',
+        coAddressPlaceholder: 'Ex : Cité 5 Juillet, Bab Ezzouar',
+        coNote: 'Note de livraison (optionnel)',
+        coNotePlaceholder: 'Meilleur créneau pour vous joindre...',
+        coSummary: 'Récapitulatif',
+        coSubLbl: 'Sous-total',
+        coShipLbl: 'Livraison',
+        coShipFree: 'Gratuite',
+        coTotalLbl: 'Total à payer',
+        coNotice: 'Vous pouvez vérifier votre colis avant de régler. L’équipe Frishka Store vous appellera pour confirmer la commande.',
+        coSubmit: 'Confirmer la commande',
+        errName: 'Veuillez saisir votre nom complet (min. 3 caractères)',
+        errPhone: 'Numéro algérien invalide (05 / 06 / 07 + 8 chiffres)',
+        errWilaya: 'Veuillez sélectionner une wilaya',
+        errAddress: 'Veuillez indiquer votre commune ou adresse',
+        successTitle: 'Commande confirmée avec succès !',
+        successSub: 'Merci pour votre confiance envers Frishka Store. Notre équipe vous contactera par téléphone sous peu pour valider l’expédition.',
+        successClose: 'Continuer mes achats',
+        successOrderRef: 'Référence',
+        successName: 'Client',
+        successPhone: 'Téléphone',
+        successDest: 'Destination',
+        successMethod: 'Paiement',
+        successMethodVal: 'Paiement à la livraison (Espèces)',
+        successTotal: 'Total à régler',
+        toastAdded: (name) => `"${name}" ajouté au panier`,
+        toastBundleAdded: 'Pack Gamer Pro ajouté au panier !',
+        toastWishAdd: 'Ajouté aux favoris',
+        toastWishRemove: 'Retiré des favoris',
+        toastCartCleared: 'Panier vidé',
+        toastNewsOk: 'Inscription réussie à la newsletter Frishka Store !',
+        toastNewsErr: 'Veuillez saisir une adresse e-mail valide',
+        currency: 'DA'
+      }
+    };
+
+    // =========================================================================
+    // Application State (persisted safely in localStorage)
+    // =========================================================================
+    const loadJSON = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const saveJSON = (key, val) => {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    };
+
+    const state = {
+      lang: loadJSON('frishka_lang', 'ar'),
+      category: 'all',
+      search: '',
+      maxPrice: 350000,
+      sort: 'bestselling',
+      dealsOnly: false,
+      cart: loadJSON('frishka_cart', []),
+      wishlist: loadJSON('frishka_wishlist', []),
+      activeQuickView: null,
+      qvQty: 1,
+      qvColor: ''
+    };
+
+    // =========================================================================
+    // Helpers
+    // =========================================================================
+    function formatPrice(amount) {
+      const rounded = Math.round(amount);
+      const formatted = rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `\u2066${formatted}\u2069 ${I18N[state.lang].currency}`;
+    }
+
+    function t() {
+      return I18N[state.lang];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getProduct(id) {
+      return PRODUCTS.find((p) => p.id === Number(id));
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => {
+        const p = getProduct(item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function getCartCount() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getTrustIcon(type) {
+      const icons = {
+        truck: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+        cash: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+        shield: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>`,
+        headset: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`
+      };
+      return icons[type] || icons.shield;
+    }
+
+    function showToast(message, variant = 'cyan') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const borderClass = variant === 'amber'
+        ? 'border-amberHot/40 text-amberHot'
+        : variant === 'error'
+          ? 'border-red-500/40 text-red-400'
+          : 'border-cyanBrand/40 text-cyanBrand';
+      el.className = `animate-toast pointer-events-auto rounded-2xl glass-panel border ${borderClass} px-4 py-3 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold`;
+      const iconSvg = variant === 'error'
+        ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/></svg>`
+        : `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      el.innerHTML = `${iconSvg}<span class="text-ink">${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // Language Switcher (updates dir, lang, fonts, and all UI text)
+    // =========================================================================
+    function setLanguage(lang) {
+      state.lang = lang === 'fr' ? 'fr' : 'ar';
+      saveJSON('frishka_lang', state.lang);
+
+      const html = document.documentElement;
+      html.setAttribute('lang', state.lang);
+      html.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
+
+      document.title = t().pageTitle;
+
+      // Toggle active button styles
+      const arBtn = document.getElementById('langArBtn');
+      const frBtn = document.getElementById('langFrBtn');
+      if (state.lang === 'ar') {
+        arBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyanBrand text-[#050505] transition-all';
+        frBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-muted hover:text-ink transition-all';
+      } else {
+        frBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyanBrand text-[#050505] transition-all';
+        arBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-muted hover:text-ink transition-all';
+      }
+
+      renderStaticTranslations();
+      renderTrustStrip();
+      renderCategories();
+      renderNavDropdown();
+      renderFilterControls();
+      renderProducts();
+      renderCart();
+      renderWishlist();
+      populateWilayas();
+      if (state.activeQuickView) {
+        renderQuickView(state.activeQuickView);
+      }
+      updateCheckoutSummary();
+    }
+
+    function renderStaticTranslations() {
+      const tr = t();
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+      setText('brandLogoTitle', tr.brandTitle);
+      setText('announcementText', tr.announcement);
+      setText('topCodLabel', tr.topCod);
+      document.getElementById('searchInput').placeholder = tr.searchPlaceholder;
+      document.getElementById('mobileSearchInput').placeholder = tr.mobileSearchPlaceholder;
+      setText('navCategoriesLabel', tr.navCategories);
+      setText('cartBtnLabel', tr.cartBtn);
+
+      // Hero
+      const heroProduct = getProduct(1);
+      const disc = Math.round(((heroProduct.oldPrice - heroProduct.price) / heroProduct.oldPrice) * 100);
+      setText('heroHotTag', tr.heroHotTag);
+      document.getElementById('heroHotTag').innerHTML = `
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67z"/></svg>
+        <span>${escapeHtml(tr.heroHotTag)}</span>`;
+      setText('heroDiscountTag', `-${disc}%`);
+      document.getElementById('heroTitle').textContent = state.lang === 'ar'
+        ? 'ASUS ROG Strix G16 — قوة الألعاب القصوى'
+        : 'ASUS ROG Strix G16 — La puissance ultime';
+      setText('heroSubtitle', tr.heroSubtitle);
+      document.getElementById('heroSpecsRow').innerHTML = heroProduct.shortSpecs[state.lang].map(spec =>
+        `<span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/[0.09] text-xs font-semibold text-ink/90 tabular">${escapeHtml(spec)}</span>`
+      ).join('');
+      setText('heroPriceLabel', tr.heroPriceLabel);
+      setText('heroPriceNew', formatPrice(heroProduct.price));
+      setText('heroPriceOld', formatPrice(heroProduct.oldPrice));
+      document.getElementById('countdownLabel').innerHTML = `
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg>
+        <span>${escapeHtml(tr.countdownLabel)}</span>`;
+      setText('cdHoursLbl', tr.cdH);
+      setText('cdMinsLbl', tr.cdM);
+      setText('cdSecsLbl', tr.cdS);
+      setText('heroShopBtnText', tr.heroShopNow);
+      setText('heroViewBtnText', tr.heroViewDetails);
+      setText('heroStockLabel', tr.heroStock);
+      setText('heroSaveLbl', tr.heroSave);
+      setText('heroSaveAmount', formatPrice(heroProduct.oldPrice - heroProduct.price));
+      setText('heroMiniWarrantyTitle', tr.heroMiniTitle);
+      setText('heroMiniWarrantySub', tr.heroMiniSub);
+      setText('heroQuickAddLbl', tr.heroQuickAdd);
+
+      // Categories & catalog headers
+      setText('catSectionTitle', tr.catSectionTitle);
+      setText('catSectionSub', tr.catSectionSub);
+      setText('viewAllLabel', tr.viewAll);
+      setText('productsSectionTitle', tr.productsSectionTitle);
+      setText('dealsOnlyLabel', tr.dealsOnly);
+      setText('filterCatLbl', tr.filterCat);
+      setText('filterPriceLbl', tr.filterPrice);
+      setText('sortLbl', tr.sortLabel);
+      setText('resetBtnText', tr.resetFilters);
+      setText('rangeMinLbl', formatPrice(10000));
+      setText('rangeMaxLbl', formatPrice(350000));
+      setText('emptyTitle', tr.emptyTitle);
+      setText('emptySub', tr.emptySub);
+      setText('emptyResetBtn', tr.resetFilters);
+
+      // Promo Banner
+      setText('promoBadge', tr.promoBadge);
+      setText('promoTitle', tr.promoTitle);
+      setText('promoDesc', tr.promoDesc);
+      setText('promoPriceNew', formatPrice(36800));
+      setText('promoPriceOld', formatPrice(44400));
+      setText('promoAddBtnLbl', tr.promoAddBtn);
+      setText('promoBrowseLbl', tr.promoBrowse);
+
+      // Bilingual accessibility labels
+      const isAr = state.lang === 'ar';
+      document.getElementById('openWishlistBtn')?.setAttribute('aria-label', tr.wishlistTitle);
+      document.getElementById('openCartBtn')?.setAttribute('aria-label', tr.cartTitle);
+      document.getElementById('closeCartBtn')?.setAttribute('aria-label', isAr ? 'إغلاق السلة' : 'Fermer le panier');
+      document.getElementById('closeWishlistBtn')?.setAttribute('aria-label', isAr ? 'إغلاق المفضلة' : 'Fermer les favoris');
+      document.getElementById('closeQuickViewBtn')?.setAttribute('aria-label', isAr ? 'إغلاق المعاينة' : 'Fermer l’aperçu');
+      document.getElementById('closeCheckoutBtn')?.setAttribute('aria-label', isAr ? 'إغلاق الطلب' : 'Fermer la commande');
+      document.getElementById('clearCartBtn')?.setAttribute('aria-label', isAr ? 'إفراغ السلة' : 'Vider le panier');
+      document.getElementById('resetFiltersBtn')?.setAttribute('title', tr.resetFilters);
+      document.getElementById('clearSearchBtn')?.setAttribute('aria-label', isAr ? 'مسح البحث' : 'Effacer la recherche');
+
+      // Footer
+      setText('footerBrandTitle', tr.brandTitle);
+      setText('footerDesc', tr.footerDesc);
+      setText('footerLinksTitle', tr.footerLinksTitle);
+      document.getElementById('footerLinksList').innerHTML = tr.footerLinks.map(link =>
+        `<li><button type="button" onclick="handleFooterLink('${link.action}')" class="hover:text-cyanBrand transition-colors">${escapeHtml(link.label)}</button></li>`
+      ).join('');
+      setText('footerContactTitle', tr.footerContactTitle);
+      setText('footerAddress', tr.footerAddress);
+      setText('badgeWilayas', tr.badgeWilayas);
+      setText('badgeCod', tr.badgeCod);
+      setText('footerNewsletterTitle', tr.footerNewsletterTitle);
+      setText('footerNewsletterSub', tr.footerNewsletterSub);
+      setText('newsletterSubmitBtn', tr.footerNewsletterBtn);
+      setText('footerCopyright', tr.footerCopyright);
+      setText('footerShippingNote', tr.footerShippingNote);
+
+      // Drawers
+      setText('cartDrawerTitle', tr.cartTitle);
+      setText('cartSubtotalLbl', tr.cartSubtotal);
+      document.getElementById('cartCodHint').innerHTML = `
+        <svg class="w-3.5 h-3.5 text-cyanBrand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span>${escapeHtml(tr.cartCodHint)}</span>`;
+      setText('cartCheckoutBtnLbl', tr.cartCheckout);
+      setText('wishlistDrawerTitle', tr.wishlistTitle);
+
+      // Checkout
+      setText('checkoutModalTitle', tr.coTitle);
+      setText('checkoutModalSub', tr.coSub);
+      setText('coNameLbl', tr.coName);
+      document.getElementById('coName').placeholder = tr.coNamePlaceholder;
+      setText('coPhoneLbl', tr.coPhone);
+      setText('coWilayaLbl', tr.coWilaya);
+      setText('coDeliveryTypeLbl', tr.coDeliveryType);
+      setText('coHomeTitle', tr.coHome);
+      setText('coDeskTitle', tr.coDesk);
+      setText('coAddressLbl', tr.coAddress);
+      document.getElementById('coAddress').placeholder = tr.coAddressPlaceholder;
+      setText('coNoteLbl', tr.coNote);
+      document.getElementById('coNote').placeholder = tr.coNotePlaceholder;
+      document.getElementById('coSummaryTitle').innerHTML = `
+        <svg class="w-4 h-4 text-cyanBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span>${escapeHtml(tr.coSummary)}</span>`;
+      setText('coSubLbl', tr.coSubLbl);
+      setText('coShipLbl', tr.coShipLbl);
+      setText('coTotalLbl', tr.coTotalLbl);
+      setText('coDeliveryNotice', tr.coNotice);
+      setText('coSubmitLbl', tr.coSubmit);
+      setText('successTitle', tr.successTitle);
+      setText('successSub', tr.successSub);
+      setText('successCloseBtn', tr.successClose);
+    }
+
+    function renderTrustStrip() {
+      document.getElementById('trustStrip').innerHTML = t().trust.map(item => `
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-cyanBrand/10 border border-cyanBrand/25 text-cyanBrand flex items-center justify-center shrink-0">
+            ${getTrustIcon(item.icon)}
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-ink leading-snug">${escapeHtml(item.title)}</div>
+            <div class="text-xs text-muted mt-0.5">${escapeHtml(item.sub)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.category === cat.id;
+        const count = cat.id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat.id).length;
+        return `
+          <button type="button" onclick="selectCategory('${cat.id}')"
+            class="cat-card ${isActive ? 'active' : ''} rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 text-center focus:outline-none">
+            <div class="w-10 h-10 rounded-xl ${isActive ? 'bg-cyanBrand text-[#050505]' : 'bg-white/[0.05] text-cyanBrand'} flex items-center justify-center transition-colors">
+              ${cat.icon}
+            </div>
+            <div>
+              <div class="text-xs sm:text-[13px] font-bold ${isActive ? 'text-ink' : 'text-ink/90'} leading-tight">${escapeHtml(cat[state.lang])}</div>
+              <div class="text-[10px] text-muted tabular mt-0.5">${count}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderNavDropdown() {
+      const menu = document.getElementById('navCatMenu');
+      menu.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" onclick="selectCategory('${cat.id}', true); closeNavDropdown();"
+          class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium ${state.category === cat.id ? 'bg-cyanBrand/15 text-cyanBrand' : 'text-ink/90 hover:bg-white/[0.06]'} transition-colors text-start">
+          <span class="text-cyanBrand">${cat.icon}</span>
+          <span>${escapeHtml(cat[state.lang])}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderFilterControls() {
+      const catSel = document.getElementById('filterCategorySelect');
+      catSel.innerHTML = CATEGORIES.map(cat =>
+        `<option value="${cat.id}" ${state.category === cat.id ? 'selected' : ''}>${escapeHtml(cat[state.lang])}</option>`
+      ).join('');
+
+      const sortSel = document.getElementById('sortSelect');
+      sortSel.innerHTML = t().sortOptions.map(opt =>
+        `<option value="${opt.value}" ${state.sort === opt.value ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
+      ).join('');
+
+      document.getElementById('priceRangeInput').value = state.maxPrice;
+      document.getElementById('priceRangeValue').textContent = formatPrice(state.maxPrice);
+
+      const dealsBtn = document.getElementById('dealsOnlyBtn');
+      if (state.dealsOnly) {
+        dealsBtn.className = 'h-10 px-4 rounded-xl border border-amberHot bg-amberHot/15 text-xs font-bold text-amberHot inline-flex items-center gap-2 transition-all';
+      } else {
+        dealsBtn.className = 'h-10 px-4 rounded-xl border border-white/10 bg-surface text-xs font-bold text-muted hover:text-ink hover:border-amberHot/40 inline-flex items-center gap-2 transition-all';
+      }
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (p.price > state.maxPrice) return false;
+        if (state.dealsOnly && !p.oldPrice) return false;
+        if (q) {
+          const hay = `${p.title.ar} ${p.title.fr} ${p.description.ar} ${p.description.fr} ${p.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      switch (state.sort) {
+        case 'newest':
+          list = [...list].sort((a, b) => (b.isNew - a.isNew) || (b.id - a.id));
+          break;
+        case 'price_asc':
+          list = [...list].sort((a, b) => a.price - b.price);
+          break;
+        case 'price_desc':
+          list = [...list].sort((a, b) => b.price - a.price);
+          break;
+        case 'bestselling':
+        default:
+          list = [...list].sort((a, b) => b.sales - a.sales);
+          break;
+      }
+      return list;
+    }
+
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      let stars = '';
+      for (let i = 0; i < 5; i++) {
+        stars += `<svg class="w-3.5 h-3.5 ${i < full ? 'text-amberHot' : 'text-white/15'}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+      }
+      return stars;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredProducts();
+      const tr = t();
+
+      document.getElementById('resultsCountText').textContent = tr.resultsCount(list.length);
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+        const isWished = state.wishlist.includes(p.id);
+        const cat = CATEGORIES.find(c => c.id === p.category);
+        return `
+          <article class="product-card group rounded-2xl overflow-hidden flex flex-col">
+            <!-- Image Area -->
+            <div class="relative aspect-[4/3] bg-[#0E0E11] overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+              <img
+                src="${p.image}"
+                alt="${escapeHtml(p.title[state.lang])}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src=FALLBACK_IMG;"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121212]/70 via-transparent to-transparent opacity-80"></div>
+
+              <!-- Badges -->
+              <div class="absolute top-3 start-3 flex flex-col gap-1.5 z-10">
+                ${discount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amberHot text-[#0A0A0A] text-[11px] font-black tabular shadow-lg">-${discount}%</span>` : ''}
+                ${p.isNew ? `<span class="px-2.5 py-1 rounded-lg bg-cyanBrand/90 text-[#050505] text-[10px] font-extrabold shadow-lg">${escapeHtml(tr.badgeNew)}</span>` : ''}
+              </div>
+
+              <!-- Action Icons (Wishlist + Quick View) -->
+              <div class="absolute top-3 end-3 flex flex-col gap-1.5 z-10">
+                <button type="button" onclick="event.stopPropagation(); toggleWishlist(${p.id})"
+                  aria-label="Wishlist"
+                  class="w-9 h-9 rounded-xl backdrop-blur-md border ${isWished ? 'bg-amberHot/20 border-amberHot/60 text-amberHot' : 'bg-[#0A0A0A]/75 border-white/15 text-ink hover:text-amberHot hover:border-amberHot/50'} flex items-center justify-center transition-all">
+                  <svg class="w-4 h-4" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                </button>
+                <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})"
+                  aria-label="${escapeHtml(tr.quickView)}"
+                  class="w-9 h-9 rounded-xl bg-[#0A0A0A]/75 backdrop-blur-md border border-white/15 text-ink hover:text-cyanBrand hover:border-cyanBrand/50 flex items-center justify-center transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-cyanBrand/90">${cat ? escapeHtml(cat[state.lang]) : ''}</span>
+                <div class="flex items-center gap-1">
+                  <div class="flex">${renderStars(p.rating)}</div>
+                  <span class="text-[11px] text-muted tabular">(${p.reviews})</span>
+                </div>
+              </div>
+
+              <h3 onclick="openQuickView(${p.id})" class="text-sm sm:text-[15px] font-bold text-ink leading-snug line-clamp-2 cursor-pointer hover:text-cyanBrand transition-colors min-h-[2.6rem]">
+                ${escapeHtml(p.title[state.lang])}
+              </h3>
+
+              <div class="mt-auto pt-4 space-y-3">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-lg font-black text-ink tabular">${formatPrice(p.price)}</span>
+                  ${p.oldPrice ? `<span class="text-xs text-muted line-through tabular">${formatPrice(p.oldPrice)}</span>` : ''}
+                </div>
+
+                <button type="button" onclick="addToCart(${p.id}, 1, this)"
+                  class="w-full h-10 rounded-xl bg-white/[0.06] hover:bg-cyanBrand hover:text-[#050505] border border-white/10 hover:border-cyanBrand text-ink font-bold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                  </svg>
+                  <span>${escapeHtml(tr.addToCart)}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Filtering & Navigation Helpers
+    // =========================================================================
+    function selectCategory(catId, scrollToCatalog = false) {
+      state.category = catId;
+      renderCategories();
+      renderNavDropdown();
+      renderFilterControls();
+      renderProducts();
+      if (scrollToCatalog) {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetAllFilters() {
+      state.category = 'all';
+      state.search = '';
+      state.maxPrice = 350000;
+      state.sort = 'bestselling';
+      state.dealsOnly = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCategories();
+      renderNavDropdown();
+      renderFilterControls();
+      renderProducts();
+    }
+
+    function handleFooterLink(action) {
+      if (action === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'catalog') {
+        resetAllFilters();
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'deals') {
+        state.category = 'all';
+        state.dealsOnly = true;
+        renderCategories();
+        renderFilterControls();
+        renderProducts();
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'categories') {
+        document.getElementById('categoriesSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function closeNavDropdown() {
+      document.getElementById('navCatMenu').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // Cart & Wishlist Logic
+    // =========================================================================
+    function addToCart(productId, qty = 1, triggerBtn = null, silent = false, color = null) {
+      const product = getProduct(productId);
+      if (!product) return;
+      let colorIndex = 0;
+      if (color) {
+        const idx = product.colors[state.lang].indexOf(color);
+        if (idx >= 0) colorIndex = idx;
+      }
+      const existing = state.cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.qty += qty;
+        if (color) existing.colorIndex = colorIndex;
+      } else {
+        state.cart.push({ id: product.id, qty, colorIndex });
+      }
+      saveJSON('frishka_cart', state.cart);
+      renderCart();
+      updateCheckoutSummary();
+
+      if (triggerBtn) {
+        const span = triggerBtn.querySelector('span');
+        if (span && !triggerBtn.dataset.busy) {
+          triggerBtn.dataset.busy = '1';
+          const orig = span.textContent;
+          span.textContent = t().addedLabel;
+          triggerBtn.classList.add('!bg-emerald-400', '!text-[#050505]', '!border-emerald-400');
+          setTimeout(() => {
+            span.textContent = orig;
+            triggerBtn.classList.remove('!bg-emerald-400', '!text-[#050505]', '!border-emerald-400');
+            delete triggerBtn.dataset.busy;
+          }, 900);
+        }
+      }
+      if (!silent) {
+        showToast(t().toastAdded(product.title[state.lang]));
+      }
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveJSON('frishka_cart', state.cart);
+      renderCart();
+      updateCheckoutSummary();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.id !== productId);
+      saveJSON('frishka_cart', state.cart);
+      renderCart();
+      updateCheckoutSummary();
+    }
+
+    function clearCart() {
+      if (!state.cart.length) return;
+      state.cart = [];
+      saveJSON('frishka_cart', state.cart);
+      renderCart();
+      updateCheckoutSummary();
+      showToast(t().toastCartCleared, 'amber');
+    }
+
+    function renderCart() {
+      const tr = t();
+      const count = getCartCount();
+      const subtotal = getCartSubtotal();
+
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('cartDrawerCount').textContent = count;
+      document.getElementById('cartSubtotalVal').textContent = formatPrice(subtotal);
+      document.getElementById('cartCheckoutBtn').disabled = state.cart.length === 0;
+
+      // Free shipping progress bar
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      document.getElementById('freeShipProgress').style.width = `${pct}%`;
+      const shipEl = document.getElementById('freeShipText');
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        shipEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ ${escapeHtml(tr.freeShipUnlocked)}</span>`;
+      } else {
+        shipEl.textContent = tr.freeShipRemaining(formatPrice(FREE_SHIPPING_THRESHOLD - subtotal));
+      }
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!state.cart.length) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <p class="text-sm font-bold text-ink">${escapeHtml(tr.cartEmptyTitle)}</p>
+            <p class="text-xs text-muted mt-1">${escapeHtml(tr.cartEmptySub)}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => {
+        const p = getProduct(item.id);
+        if (!p) return '';
+        const selectedColor = p.colors[state.lang][item.colorIndex || 0] || '';
+        const removeLabel = state.lang === 'ar' ? 'إزالة المنتج' : 'Retirer l’article';
+        return `
+          <div class="rounded-2xl bg-[#141417] border border-white/[0.08] p-3 flex gap-3 items-center">
+            <img src="${p.image}" alt="${escapeHtml(p.title[state.lang])}" onerror="this.onerror=null;this.src=FALLBACK_IMG;" class="w-16 h-16 rounded-xl object-cover bg-obsidian shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs sm:text-[13px] font-bold text-ink line-clamp-1">${escapeHtml(p.title[state.lang])}</h4>
+                <button type="button" onclick="removeFromCart(${p.id})" class="text-muted hover:text-red-400 transition-colors shrink-0" aria-label="${escapeHtml(removeLabel)}">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-xs font-extrabold text-cyanBrand tabular">${formatPrice(p.price * item.qty)}</span>
+                ${selectedColor ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-muted truncate">${escapeHtml(selectedColor)}</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center rounded-lg bg-[#0A0A0A] border border-white/10 overflow-hidden">
+                  <button type="button" onclick="updateCartQty(${p.id}, -1)" class="w-7 h-7 flex items-center justify-center text-muted hover:text-ink hover:bg-white/[0.06] font-bold">−</button>
+                  <span class="w-8 text-center text-xs font-bold text-ink tabular">${item.qty}</span>
+                  <button type="button" onclick="updateCartQty(${p.id}, 1)" class="w-7 h-7 flex items-center justify-center text-muted hover:text-ink hover:bg-white/[0.06] font-bold">+</button>
+                </div>
+                <span class="text-[10px] text-muted tabular">${formatPrice(p.price)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx === -1) {
+        state.wishlist.push(productId);
+        showToast(t().toastWishAdd, 'amber');
+      } else {
+        state.wishlist.splice(idx, 1);
+        showToast(t().toastWishRemove, 'amber');
+      }
+      saveJSON('frishka_wishlist', state.wishlist);
+      renderProducts();
+      renderWishlist();
+      if (state.activeQuickView === productId) {
+        renderQuickView(productId);
+      }
+    }
+
+    function renderWishlist() {
+      const tr = t();
+      const count = state.wishlist.length;
+      const badge = document.getElementById('wishlistBadge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+      document.getElementById('wishlistDrawerCount').textContent = count;
+
+      const container = document.getElementById('wishlistItemsContainer');
+      if (!count) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <p class="text-sm font-bold text-ink">${escapeHtml(tr.wishlistEmptyTitle)}</p>
+            <p class="text-xs text-muted mt-1">${escapeHtml(tr.wishlistEmptySub)}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = getProduct(id);
+        if (!p) return '';
+        return `
+          <div class="rounded-2xl bg-[#141417] border border-white/[0.08] p-3 flex gap-3 items-center">
+            <img src="${p.image}" alt="${escapeHtml(p.title[state.lang])}" onerror="this.onerror=null;this.src=FALLBACK_IMG;" class="w-16 h-16 rounded-xl object-cover bg-obsidian shrink-0 cursor-pointer" onclick="closeAllDrawers(); openQuickView(${p.id});" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs sm:text-[13px] font-bold text-ink line-clamp-1">${escapeHtml(p.title[state.lang])}</h4>
+                <button type="button" onclick="toggleWishlist(${p.id})" class="text-muted hover:text-red-400 transition-colors" aria-label="Remove from wishlist">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="text-xs font-extrabold text-amberHot tabular mt-0.5">${formatPrice(p.price)}</div>
+              <button type="button" onclick="addToCart(${p.id}, 1)" class="mt-2 h-7 px-3 rounded-lg bg-cyanBrand/15 hover:bg-cyanBrand hover:text-[#050505] border border-cyanBrand/35 text-cyanBrand text-[11px] font-bold transition-all">
+                + ${escapeHtml(tr.moveToCart)}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Drawer Controls
+    // =========================================================================
+    function openDrawer(id) {
+      closeAllDrawers();
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      const el = document.getElementById(id);
+      el.classList.remove('drawer-closed');
+      el.classList.add('drawer-open');
+      el.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllDrawers() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      ['cartDrawer', 'wishlistDrawer'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('drawer-open');
+        el.classList.add('drawer-closed');
+        el.setAttribute('aria-hidden', 'true');
+      });
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // Product Quick-View Modal
+    // =========================================================================
+    function openQuickView(productId) {
+      state.activeQuickView = productId;
+      state.qvQty = 1;
+      const p = getProduct(productId);
+      if (!p) return;
+      state.qvColor = p.colors[state.lang][0] || '';
+      renderQuickView(productId);
+      document.getElementById('quickViewModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuickView() {
+      state.activeQuickView = null;
+      document.getElementById('quickViewModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function selectQvColor(color) {
+      state.qvColor = color;
+      if (state.activeQuickView) renderQuickView(state.activeQuickView);
+    }
+
+    function changeQvQty(delta) {
+      state.qvQty = Math.max(1, state.qvQty + delta);
+      const valEl = document.getElementById('qvQtyVal');
+      if (valEl) valEl.textContent = state.qvQty;
+    }
+
+    function renderQuickView(productId) {
+      const p = getProduct(productId);
+      if (!p) return;
+      const tr = t();
+      const cat = CATEGORIES.find(c => c.id === p.category);
+      const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const isWished = state.wishlist.includes(p.id);
+      const colors = p.colors[state.lang];
+      if (!colors.includes(state.qvColor)) state.qvColor = colors[0];
+      const wishLabel = state.lang === 'ar' ? 'إضافة أو إزالة من المفضلة' : 'Ajouter ou retirer des favoris';
+
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Image Column -->
+          <div class="md:col-span-5 relative bg-[#0A0A0A] min-h-[240px] md:min-h-[420px]">
+            <img src="${p.image}" alt="${escapeHtml(p.title[state.lang])}" onerror="this.onerror=null;this.src=FALLBACK_IMG;" class="w-full h-full object-cover" />
+            <div class="absolute top-3.5 start-3.5 flex flex-wrap gap-2">
+              ${discount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amberHot text-[#0A0A0A] text-xs font-black tabular">-${discount}%</span>` : ''}
+              ${p.isNew ? `<span class="px-2.5 py-1 rounded-lg bg-cyanBrand text-[#050505] text-xs font-extrabold">${escapeHtml(tr.badgeNew)}</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Details Column -->
+          <div class="md:col-span-7 p-5 sm:p-6 flex flex-col space-y-3">
+            <div class="pe-10">
+              <div class="flex items-center gap-2 text-xs text-cyanBrand font-semibold mb-1">
+                <span>${cat ? escapeHtml(cat[state.lang]) : ''}</span>
+                <span class="text-white/20">•</span>
+                <span class="text-emerald-400 inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  ${escapeHtml(tr.qvInStock)}
+                </span>
+              </div>
+              <h2 id="qvModalTitle" class="text-lg sm:text-xl font-black text-ink leading-snug">${escapeHtml(p.title[state.lang])}</h2>
+              <div class="flex items-center gap-2 mt-1.5">
+                <div class="flex">${renderStars(p.rating)}</div>
+                <span class="text-xs font-bold text-ink tabular">${p.rating}</span>
+                <span class="text-xs text-muted tabular">(${p.reviews})</span>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="rounded-2xl bg-[#0B0C0E] border border-white/[0.08] px-3.5 py-2.5 flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-xl sm:text-2xl font-black text-cyanBrand tabular">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-sm text-muted line-through tabular">${formatPrice(p.oldPrice)}</span>` : ''}
+              </div>
+              ${p.oldPrice ? `<span class="px-2.5 py-1 rounded-lg bg-amberHot/15 text-amberHot text-[11px] font-bold tabular">${escapeHtml(tr.qvSave(formatPrice(p.oldPrice - p.price)))}</span>` : ''}
+            </div>
+
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(p.description[state.lang])}</p>
+
+            <!-- Color Pills -->
+            <div>
+              <div class="text-xs font-semibold text-muted mb-1.5">${escapeHtml(tr.qvColor)}: <span class="text-ink">${escapeHtml(state.qvColor)}</span></div>
+              <div class="flex flex-wrap gap-2">
+                ${colors.map(c => `
+                  <button type="button" onclick="selectQvColor('${escapeHtml(c).replace(/'/g, "\\'")}')"
+                    class="px-3 py-1 rounded-lg text-xs font-semibold border transition-all ${state.qvColor === c ? 'border-cyanBrand bg-cyanBrand/15 text-cyanBrand' : 'border-white/10 bg-white/[0.04] text-muted hover:text-ink'}">
+                    ${escapeHtml(c)}
+                  </button>`).join('')}
+              </div>
+            </div>
+
+            <!-- Specs -->
+            <div>
+              <h4 class="text-xs font-bold text-ink mb-1.5">${escapeHtml(tr.qvSpecs)}</h4>
+              <div class="rounded-xl bg-[#0B0C0E] border border-white/[0.07] divide-y divide-white/[0.06] overflow-hidden">
+                ${p.specs[state.lang].map(([k, v]) => `
+                  <div class="px-3 py-1.5 flex items-center justify-between gap-3 text-xs">
+                    <span class="text-muted">${escapeHtml(k)}</span>
+                    <span class="text-ink font-semibold text-end">${escapeHtml(v)}</span>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="pt-1.5 flex items-center gap-2.5 mt-auto">
+              <div class="inline-flex items-center rounded-xl bg-[#0A0A0A] border border-white/12 h-11 overflow-hidden shrink-0">
+                <button type="button" onclick="changeQvQty(-1)" class="w-9 h-full flex items-center justify-center text-muted hover:text-ink font-bold">−</button>
+                <span id="qvQtyVal" class="w-8 text-center text-sm font-bold text-ink tabular">${state.qvQty}</span>
+                <button type="button" onclick="changeQvQty(1)" class="w-9 h-full flex items-center justify-center text-muted hover:text-ink font-bold">+</button>
+              </div>
+              <button type="button" onclick="addToCart(${p.id}, state.qvQty, null, false, state.qvColor); closeQuickView(); openDrawer('cartDrawer');"
+                class="flex-1 h-11 rounded-xl btn-primary text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span>${escapeHtml(tr.addToCart)}</span>
+              </button>
+              <button type="button" onclick="toggleWishlist(${p.id})"
+                class="w-11 h-11 rounded-xl border ${isWished ? 'border-amberHot bg-amberHot/15 text-amberHot' : 'border-white/12 bg-white/[0.04] text-muted hover:text-amberHot'} flex items-center justify-center shrink-0 transition-colors"
+                aria-label="${escapeHtml(wishLabel)}">
+                <svg class="w-5 h-5" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // Checkout Modal (Algeria Cash on Delivery)
+    // =========================================================================
+    function populateWilayas() {
+      const sel = document.getElementById('coWilaya');
+      const current = sel.value;
+      sel.innerHTML = `<option value="">${escapeHtml(t().coWilayaPlaceholder)}</option>` +
+        WILAYAS.map(w => `<option value="${w.code}">${w.code} — ${escapeHtml(state.lang === 'ar' ? w.ar : w.fr)}</option>`).join('');
+      if (current) sel.value = current;
+    }
+
+    function getSelectedShippingFee() {
+      const subtotal = getCartSubtotal();
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
+      const code = document.getElementById('coWilaya').value;
+      const wilaya = WILAYAS.find(w => w.code === code);
+      if (!wilaya) return null;
+      const type = document.querySelector('input[name="deliveryType"]:checked')?.value || 'home';
+      return type === 'desk' ? wilaya.desk : wilaya.home;
+    }
+
+    function updateCheckoutSummary() {
+      const tr = t();
+      const subtotal = getCartSubtotal();
+      const itemsWrap = document.getElementById('coSummaryItems');
+      itemsWrap.innerHTML = state.cart.map(item => {
+        const p = getProduct(item.id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-white/[0.08] text-cyanBrand font-bold tabular">${item.qty}×</span>
+              <span class="text-ink/90 truncate">${escapeHtml(p.title[state.lang])}</span>
+            </div>
+            <span class="text-ink font-semibold tabular shrink-0">${formatPrice(p.price * item.qty)}</span>
+          </div>`;
+      }).join('');
+
+      const code = document.getElementById('coWilaya').value;
+      const wilaya = WILAYAS.find(w => w.code === code);
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        document.getElementById('coHomeFee').textContent = tr.coShipFree;
+        document.getElementById('coDeskFee').textContent = tr.coShipFree;
+      } else if (wilaya) {
+        document.getElementById('coHomeFee').textContent = formatPrice(wilaya.home);
+        document.getElementById('coDeskFee').textContent = formatPrice(wilaya.desk);
+      } else {
+        document.getElementById('coHomeFee').textContent = '—';
+        document.getElementById('coDeskFee').textContent = '—';
+      }
+
+      const fee = getSelectedShippingFee();
+      document.getElementById('coSubVal').textContent = formatPrice(subtotal);
+      if (fee === null) {
+        document.getElementById('coShipVal').textContent = '—';
+        document.getElementById('coTotalVal').textContent = formatPrice(subtotal);
+      } else {
+        document.getElementById('coShipVal').textContent = fee === 0 ? tr.coShipFree : formatPrice(fee);
+        document.getElementById('coTotalVal').textContent = formatPrice(subtotal + fee);
+      }
+    }
+
+    function openCheckoutModal() {
+      if (!state.cart.length) return;
+      closeAllDrawers();
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('checkoutSuccess').classList.add('hidden');
+      ['coNameErr', 'coPhoneErr', 'coWilayaErr', 'coAddressErr'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      populateWilayas();
+      updateCheckoutSummary();
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const tr = t();
+      const name = document.getElementById('coName').value.trim();
+      const phoneRaw = document.getElementById('coPhone').value.replace(/[\s\-()]/g, '');
+      const wilayaCode = document.getElementById('coWilaya').value;
+      const address = document.getElementById('coAddress').value.trim();
+
+      let valid = true;
+      const setErr = (id, msg) => {
+        const el = document.getElementById(id);
+        if (msg) { el.textContent = msg; el.classList.remove('hidden'); valid = false; }
+        else el.classList.add('hidden');
+      };
+
+      setErr('coNameErr', name.length < 3 ? tr.errName : '');
+      setErr('coPhoneErr', !/^(05|06|07)\d{8}$/.test(phoneRaw) ? tr.errPhone : '');
+      setErr('coWilayaErr', !wilayaCode ? tr.errWilaya : '');
+      setErr('coAddressErr', address.length < 3 ? tr.errAddress : '');
+
+      if (!valid) return;
+
+      const wilaya = WILAYAS.find(w => w.code === wilayaCode);
+      const fee = getSelectedShippingFee() || 0;
+      const grandTotal = getCartSubtotal() + fee;
+      const orderRef = `#FRK-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const destName = wilaya ? `${wilaya.code} ${state.lang === 'ar' ? wilaya.ar : wilaya.fr} — ${address}` : address;
+
+      document.getElementById('successDetailsCard').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-muted">${escapeHtml(tr.successOrderRef)}</span><span class="font-extrabold text-cyanBrand tabular" dir="ltr">${orderRef}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">${escapeHtml(tr.successName)}</span><span class="font-semibold text-ink">${escapeHtml(name)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">${escapeHtml(tr.successPhone)}</span><span class="font-semibold text-ink tabular" dir="ltr">${escapeHtml(phoneRaw)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">${escapeHtml(tr.successDest)}</span><span class="font-semibold text-ink text-end">${escapeHtml(destName)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">${escapeHtml(tr.successMethod)}</span><span class="font-semibold text-emerald-400">${escapeHtml(tr.successMethodVal)}</span></div>
+        <div class="flex justify-between gap-2 pt-2 border-t border-white/10 text-base"><span class="font-bold text-ink">${escapeHtml(tr.successTotal)}</span><span class="font-black text-cyanBrand tabular">${formatPrice(grandTotal)}</span></div>
+      `;
+
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('checkoutSuccess').classList.remove('hidden');
+
+      // Reset cart & form fields
+      state.cart = [];
+      saveJSON('frishka_cart', state.cart);
+      renderCart();
+      document.getElementById('checkoutForm').reset();
+    }
+
+    // =========================================================================
+    // Live Deal-of-the-Day Countdown Timer
+    // =========================================================================
+    let remainingSeconds = (9 * 3600) + (42 * 60) + 18;
+    function tickCountdown() {
+      if (remainingSeconds <= 0) remainingSeconds = 12 * 3600;
+      const h = Math.floor(remainingSeconds / 3600);
+      const m = Math.floor((remainingSeconds % 3600) / 60);
+      const s = remainingSeconds % 60;
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      remainingSeconds--;
+    }
+
+    // =========================================================================
+    // Wire Event Listeners & Init
+    // =========================================================================
+    function initEvents() {
+      // Search inputs (desktop + mobile synced)
+      const syncSearch = (val) => {
+        state.search = val;
+        document.getElementById('searchInput').value = val;
+        document.getElementById('mobileSearchInput').value = val;
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+        renderProducts();
+      };
+      document.getElementById('searchInput').addEventListener('input', e => syncSearch(e.target.value));
+      document.getElementById('mobileSearchInput').addEventListener('input', e => syncSearch(e.target.value));
+      document.getElementById('clearSearchBtn').addEventListener('click', () => syncSearch(''));
+
+      // Nav categories dropdown
+      document.getElementById('navCatDropdownBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('navCatMenu').classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('navCatDropdownWrap').contains(e.target)) {
+          closeNavDropdown();
+        }
+      });
+
+      // Drawers
+      document.getElementById('openCartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
+      document.getElementById('closeCartBtn').addEventListener('click', closeAllDrawers);
+      document.getElementById('openWishlistBtn').addEventListener('click', () => openDrawer('wishlistDrawer'));
+      document.getElementById('closeWishlistBtn').addEventListener('click', closeAllDrawers);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeAllDrawers);
+      document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+      document.getElementById('cartCheckoutBtn').addEventListener('click', openCheckoutModal);
+
+      // Hero CTAs
+      document.getElementById('heroShopBtn').addEventListener('click', () => {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('heroViewOfferBtn').addEventListener('click', () => openQuickView(1));
+      document.getElementById('heroQuickAddBtn').addEventListener('click', () => addToCart(1, 1));
+
+      // Categories & filters
+      document.getElementById('resetCatBtn').addEventListener('click', () => selectCategory('all', true));
+      document.getElementById('filterCategorySelect').addEventListener('change', e => selectCategory(e.target.value));
+      document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderProducts(); });
+      document.getElementById('priceRangeInput').addEventListener('input', e => {
+        state.maxPrice = Number(e.target.value);
+        document.getElementById('priceRangeValue').textContent = formatPrice(state.maxPrice);
+        renderProducts();
+      });
+      document.getElementById('dealsOnlyBtn').addEventListener('click', () => {
+        state.dealsOnly = !state.dealsOnly;
+        renderFilterControls();
+        renderProducts();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Promo Banner
+      document.getElementById('promoAddBundleBtn').addEventListener('click', () => {
+        addToCart(8, 1, null, true);
+        addToCart(9, 1, null, true);
+        showToast(t().toastBundleAdded, 'amber');
+        openDrawer('cartDrawer');
+      });
+      document.getElementById('promoFilterGamingBtn').addEventListener('click', () => selectCategory('gaming', true));
+
+      // Quick View Modal
+      document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
+      document.getElementById('quickViewModal').addEventListener('click', (e) => {
+        if (e.target.id === 'quickViewModal') closeQuickView();
+      });
+
+      // Checkout Modal
+      document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckoutModal);
+      document.getElementById('successCloseBtn').addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkoutModal').addEventListener('click', (e) => {
+        if (e.target.id === 'checkoutModal') closeCheckoutModal();
+      });
+      document.getElementById('coWilaya').addEventListener('change', updateCheckoutSummary);
+      document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', updateCheckoutSummary));
+      document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
+
+      // Newsletter
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast(t().toastNewsErr, 'error');
+          return;
+        }
+        document.getElementById('newsletterEmail').value = '';
+        showToast(t().toastNewsOk);
+      });
+
+      // Escape key closes overlays
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeQuickView();
+          closeCheckoutModal();
+          closeAllDrawers();
+          closeNavDropdown();
+        }
+      });
+    }
+
+    // Boot
+    initEvents();
+    setLanguage(state.lang);
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+  </script>
+</body>
+</html>
